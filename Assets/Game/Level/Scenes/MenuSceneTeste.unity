@@ -6371,7 +6371,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1405067230
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10659,6 +10659,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIWaveStripesDriver
   autoAspect: 1
   useUnscaledTime: 1
+  previewActive: 0
+  previewBackupA: {r: 0, g: 0, b: 0, a: 0}
+  previewBackupB: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &1884888381
 GameObject:
   m_ObjectHideFlags: 0
@@ -12161,7 +12164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5324257215727563838, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6552633273710327978, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
       propertyPath: m_IsActive

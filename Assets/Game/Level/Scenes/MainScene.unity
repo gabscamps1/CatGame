@@ -1775,6 +1775,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIWaveStripesDriver
   autoAspect: 1
   useUnscaledTime: 1
+  previewActive: 0
+  previewBackupA: {r: 0.25244746, g: 0.57547164, b: 0.47984195, a: 1}
+  previewBackupB: {r: 0.15094337, g: 0.096119575, b: 0.096119575, a: 1}
 --- !u!1 &309112445
 GameObject:
   m_ObjectHideFlags: 0
@@ -5709,13 +5712,23 @@ MonoBehaviour:
   timePulseDefeatText: 0.2
   waveStripes: {fileID: 294996332}
   randomPalettes:
-  - colorA: {r: 1, g: 1, b: 1, a: 1}
+  - colorA: {r: 0.8962264, g: 0.8232877, b: 0.13950695, a: 1}
     colorB: {r: 0, g: 0, b: 0, a: 1}
   - colorA: {r: 0.6981132, g: 0.31283376, b: 0.49441084, a: 1}
     colorB: {r: 0, g: 0, b: 0, a: 1}
   - colorA: {r: 0.25490198, g: 0.6313726, b: 0.52156866, a: 1}
     colorB: {r: 0.16078432, g: 0.098039225, b: 0.10588236, a: 1}
-  randomIntervalRange: {x: 4, y: 10}
+  - colorA: {r: 0.75294125, g: 0.47450984, b: 0.59607846, a: 1}
+    colorB: {r: 0.16078432, g: 0.098039225, b: 0.10588236, a: 1}
+  - colorA: {r: 0.40100205, g: 0.21173012, b: 0.735849, a: 1}
+    colorB: {r: 0.45819744, g: 0.6698113, b: 0.1484959, a: 1}
+  - colorA: {r: 0.1738163, g: 0.19852476, b: 0.5849056, a: 1}
+    colorB: {r: 0.26072446, g: 0.8773585, b: 0.86641234, a: 1}
+  - colorA: {r: 0.8113208, g: 0.5778747, b: 0.7859524, a: 1}
+    colorB: {r: 0.4245283, g: 0.05807228, b: 0.21807422, a: 1}
+  - colorA: {r: 0.1742168, g: 0.2735849, b: 0.1778084, a: 1}
+    colorB: {r: 0.667051, g: 0.8773585, b: 0.63318795, a: 1}
+  randomIntervalRange: {x: 15, y: 35}
   randomFadeDuration: 2
   lastSecondsColorA: {r: 0.45, g: 0.05, b: 0.05, a: 1}
   lastSecondsColorB: {r: 0.12, g: 0.01, b: 0.01, a: 1}
@@ -8334,7 +8347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   ShowTopMostFoldoutHeaderGroup: 1
-  gameTimer: 210
+  gameTimer: 30
 --- !u!114 &1622249485
 MonoBehaviour:
   m_ObjectHideFlags: 0
