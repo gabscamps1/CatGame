@@ -1874,6 +1874,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIWaveStripesDriver
   autoAspect: 1
   useUnscaledTime: 1
+  updateInEditMode: 0
   previewActive: 0
   previewBackupA: {r: 0.25244746, g: 0.57547164, b: 0.47984195, a: 1}
   previewBackupB: {r: 0.15094337, g: 0.096119575, b: 0.096119575, a: 1}
@@ -5728,7 +5729,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   serverMessageGameObject: {fileID: 1139150791}
   serverMessageText: {fileID: 1925980023}
-  messageAnimator: {fileID: 0}
+  messageAnimator: {fileID: 1139150793}
   exitTriggerName: Exit
   exitAnimationDuration: 0.5
   messages:
@@ -5736,17 +5737,17 @@ MonoBehaviour:
     messageInfos:
     - textID: SERVER_MSG_START_3
       timeToShow: 0
-      timeToHide: 1.5
+      timeToHide: 1
       serverAudio: {fileID: 11400000, guid: 4dee70827d314634c8a2d3d788452763, type: 2}
       playExitAnimation: 0
     - textID: SERVER_MSG_START_2
       timeToShow: 0
-      timeToHide: 1.5
+      timeToHide: 1
       serverAudio: {fileID: 11400000, guid: 4dee70827d314634c8a2d3d788452763, type: 2}
       playExitAnimation: 0
     - textID: SERVER_MSG_START_1
       timeToShow: 0
-      timeToHide: 1.5
+      timeToHide: 1
       serverAudio: {fileID: 11400000, guid: 4dee70827d314634c8a2d3d788452763, type: 2}
       playExitAnimation: 0
     - textID: SERVER_MSG_START
@@ -8666,7 +8667,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   ShowTopMostFoldoutHeaderGroup: 1
-  gameTimer: 30
+  gameTimer: 210
 --- !u!114 &1622249485
 MonoBehaviour:
   m_ObjectHideFlags: 0

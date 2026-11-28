@@ -21,6 +21,10 @@ public class UIWaveStripesDriver : MonoBehaviour
     [SerializeField] private bool autoAspect = true;
     [SerializeField] private bool useUnscaledTime = true;
 
+    [Tooltip("Desmarcado: o driver não mexe no material fora do Play Mode (evita o material ficar sendo alterado/sujo no Inspector). " +
+             "Marcado: atualiza _Aspect e _CustomTime também no Editor.")]
+    [SerializeField] private bool updateInEditMode = false;
+
     private RawImage image;
     private RectTransform rect;
     private Material instance;
@@ -101,6 +105,10 @@ public class UIWaveStripesDriver : MonoBehaviour
 
     private void Update()
     {
+        // Fora do Play Mode, só atualiza se a opção estiver ligada.
+        if (!Application.isPlaying && !updateInEditMode)
+            return;
+
         Material m = instance != null ? instance : image.materialForRendering;
         if (m == null) return;
 
