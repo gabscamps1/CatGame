@@ -23,7 +23,7 @@ MonoBehaviour:
   settleSpeed: 0.3
   maxSettleWait: 1.5
   useNextFruit: 1
-  candidateCount: 47
+  candidateCount: 30
   aimError: 0
   mistakeChance: 0.085
   topChoices: 1
@@ -37,7 +37,7 @@ MonoBehaviour:
   nextFruitWeight: 0.5
   dangerPenalty: 50
   useEmergency: 1
-  emergencyHeight: 0.484
+  emergencyHeight: 0.8
   emergencyTime: 0.3
   emergencyMultiplier: 3
   drawGizmos: 0
