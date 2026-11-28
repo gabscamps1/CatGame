@@ -8313,7 +8313,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1495096692
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8333,7 +8333,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: -406, y: 382.5}
-  m_SizeDelta: {x: 471.67, y: 50}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1495096693
 MonoBehaviour:
@@ -13470,15 +13470,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8448745013039119766, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
       propertyPath: baseTextColor.b
-      value: 0.72156864
+      value: 0.13333334
       objectReference: {fileID: 0}
     - target: {fileID: 8448745013039119766, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
       propertyPath: baseTextColor.g
-      value: 0.60784316
+      value: 0.07058824
       objectReference: {fileID: 0}
     - target: {fileID: 8448745013039119766, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
       propertyPath: baseTextColor.r
-      value: 0.9960785
+      value: 0.28235295
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

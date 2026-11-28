@@ -274,7 +274,7 @@
     },
     {
       "key": "PLAYER_DEFEAT",
-      "value": "AZEDOU..."
+      "value": "Azedou!"
     },
     {
       "key": "EVENT_NAME",
@@ -374,7 +374,7 @@
     },
     {
       "key": "SERVER_MSG_TIME_OVER",
-      "value": "Tempo esgotado"
+      "value": "TEMPO ESGOTADO!"
     },
     {
       "key": "MULTIPLAYER_INPUT_IP",
