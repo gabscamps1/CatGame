@@ -5707,6 +5707,19 @@ MonoBehaviour:
   timerText: {fileID: 1260321879}
   textColor: {r: 1, g: 0, b: 0, a: 0}
   timePulseDefeatText: 0.2
+  waveStripes: {fileID: 294996332}
+  randomPalettes:
+  - colorA: {r: 1, g: 1, b: 1, a: 1}
+    colorB: {r: 0, g: 0, b: 0, a: 1}
+  - colorA: {r: 0.6981132, g: 0.31283376, b: 0.49441084, a: 1}
+    colorB: {r: 0, g: 0, b: 0, a: 1}
+  - colorA: {r: 0.25490198, g: 0.6313726, b: 0.52156866, a: 1}
+    colorB: {r: 0.16078432, g: 0.098039225, b: 0.10588236, a: 1}
+  randomIntervalRange: {x: 4, y: 10}
+  randomFadeDuration: 2
+  lastSecondsColorA: {r: 0.45, g: 0.05, b: 0.05, a: 1}
+  lastSecondsColorB: {r: 0.12, g: 0.01, b: 0.01, a: 1}
+  colorFadeDuration: 5
   UI_REMAINING: {fileID: 11400000, guid: 3bc3e805b1d945642a7a2b3dea1ac9e2, type: 2}
   UI_BEEP: {fileID: 11400000, guid: db7c53358dc91534db87a4a9ee3f021f, type: 2}
 --- !u!1 &1135980507
@@ -8321,7 +8334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   ShowTopMostFoldoutHeaderGroup: 1
-  gameTimer: 120
+  gameTimer: 210
 --- !u!114 &1622249485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12930,6 +12943,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5011337358856091730, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.13293318
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011337358856091730, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.07075472
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011337358856091730, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.2830189
+      objectReference: {fileID: 0}
+    - target: {fileID: 5011337358856091730, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4280422984
+      objectReference: {fileID: 0}
     - target: {fileID: 7969770426473649984, guid: 46556a9d388d25d44ae15055a906b8d4, type: 3}
       propertyPath: m_margin.z
       value: 0.18212128
@@ -13676,6 +13705,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4932140910725119478, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
+      propertyPath: victoryMusic
+      value: 
+      objectReference: {fileID: 11400000, guid: 8420050c54ed6eb49a206103200d8fdc, type: 2}
     - target: {fileID: 5163670224755951404, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1

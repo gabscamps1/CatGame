@@ -5,6 +5,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+
+using CatGame.Core.Data;
+
+
+
+
 public class VictoryUI : MonoBehaviour
 {
     [SerializeField] private Image playerImage;
@@ -20,9 +26,22 @@ public class VictoryUI : MonoBehaviour
     [SerializeField] private Color colorP3 = new Color(255f, 0f, 0f);
     [SerializeField] private Color colorP4 = new Color(255f, 0f, 0f);
 
+    [Header("Sounds")]
+    [SerializeField] private AudioData victoryMusic;
+    private IAudioService audioService;
+
     private void Awake()
     {
         EventBus.Subscribe<PlayerWonEvent>(UpdateUI); 
+    }
+
+    
+    private void Start(){
+        audioService = ServiceLocator.Get<IAudioService>();
+
+        
+       
+
     }
 
     private void OnDestroy()
@@ -63,12 +82,13 @@ public class VictoryUI : MonoBehaviour
         playerImage.sprite = e.PlayerSprite;
 
         playerText.text = $"{player} {victoryText}";
-        //playerText.color = playerColor;
+        playerText.color = playerColor;
 
         //playerBG.color = playerColor;
         //playerBG2.color = playerColor;
         stripesImage.color = playerColor;
 
+         audioService.PlayMusic(victoryMusic, false);
         victoryRoot.SetActive(true);
     }
 }
