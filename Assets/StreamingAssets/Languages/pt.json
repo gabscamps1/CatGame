@@ -246,7 +246,7 @@
     },
     {
       "key": "SERVER_MSG_EVENT_INCOMING",
-      "value": "Um evento começara em breve!"
+      "value": "Evento Iniciado!"
     },
     {
       "key": "CAT_NAME",
@@ -282,23 +282,23 @@
     },
     {
       "key": "EVENT_NAME_LIGHTS_OUT",
-      "value": "Apagão"
+      "value": "APAGÃO"
     },
     {
       "key": "EVENT_NAME_LOW_GRAVITY",
-      "value": "Baixa Gravidade"
+      "value": "BAIXA GRAVIDADE"
     },
     {
       "key": "EVENT_NAME_FOG",
-      "value": "Neblina"
+      "value": "NEBLINA"
     },
     {
       "key": "EVENT_NAME_SALES",
-      "value": "Sucesso de Vendas"
+      "value": "SUCESSO DE VENDAS"
     },
     {
       "key": "EVENT_NAME_CONFUSION",
-      "value": "Confusão nas Tendas"
+      "value": "CONFUSÃO NAS TENDAS"
     },
     {
       "key": "MATCH_START",

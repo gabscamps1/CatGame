@@ -246,7 +246,7 @@
     },
     {
       "key": "SERVER_MSG_EVENT_INCOMING",
-      "value": "Event incoming! "
+      "value": "Event Started!"
     },
     {
       "key": "CAT_NAME",
@@ -282,23 +282,23 @@
     },
     {
       "key": "EVENT_NAME_LIGHTS_OUT",
-      "value": "Lights out"
+      "value": "LIGHTS OUT"
     },
     {
       "key": "EVENT_NAME_LOW_GRAVITY",
-      "value": "Low gravity"
+      "value": "LOW GRAVITY"
     },
     {
       "key": "EVENT_NAME_FOG",
-      "value": "Fog"
+      "value": "FOG"
     },
     {
       "key": "EVENT_NAME_SALES",
-      "value": "Selling like hotcakes"
+      "value": "SELLING LIKE HOTCAKES"
     },
     {
       "key": "EVENT_NAME_CONFUSION",
-      "value": "Nightmare in the kitchen"
+      "value": "NIGHTMARE IN THE KITCHEN"
     },
     {
       "key": "MATCH_START",
