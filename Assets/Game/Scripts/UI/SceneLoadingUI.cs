@@ -5,7 +5,6 @@ using CatGame.Core.Events;
 using CatGame.Core.Interfaces;
 using UnityEngine;
 using CatGame.Core.Data;
-using CatGame.Services.AudioManagement;
 
 
 namespace CatGame.UI
@@ -41,18 +40,13 @@ namespace CatGame.UI
                 sceneLoadingService.IsLoading, 
                 sceneLoadingService.CurrentSceneGroup));
 
-            base.Start();
-
-            
+            base.Start();         
         }      
 
         protected override void OnDestroy()
-        {
-            
+        {          
             sceneLoadingService.OnLoadingChanged -= SceneLoadingService_OnLoadingChanged;
-            base.OnDestroy();
-
-            
+            base.OnDestroy();         
         }
 
         private void SceneLoadingService_OnLoadingChanged(object sender, LoadingChangedEvent e)
@@ -63,18 +57,15 @@ namespace CatGame.UI
                 case Scenes.Bootstrap:
                 case Scenes.Splashs:
                 case Scenes.Cutscene:
+                case Scenes.MainMenu:
                     sceneLoadingCanvas.gameObject.SetActive(false);
-
                     break;
 
-                case Scenes.MainMenu:
                 case Scenes.Playing:
-
                     if (!audioService.IsPlayingThisMusic(LOADING_SOUND))
                     {
                         //audioService.PlayMusic(LOADING_SOUND, true);
                     }
-
                     sceneLoadingCanvas.gameObject.SetActive(e.IsLoading);
                     break;
             }

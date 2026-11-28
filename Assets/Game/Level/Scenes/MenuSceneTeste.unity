@@ -2435,6 +2435,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 643652880}
   m_CullTransparentMesh: 1
+--- !u!1 &689989676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 689989678}
+  - component: {fileID: 689989677}
+  m_Layer: 0
+  m_Name: MusicPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &689989677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689989676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0918918021921a343a12f64e598f78eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  MATCH_MUSIC: {fileID: 0}
+  MATCH_LOSE: {fileID: 0}
+  mainMenuMusic: {fileID: 11400000, guid: 16e391434ddac934b90fd497412a39f3, type: 2}
+--- !u!4 &689989678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689989676}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.51058, y: 0.57495, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &719883809
 GameObject:
   m_ObjectHideFlags: 0
@@ -10659,6 +10706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIWaveStripesDriver
   autoAspect: 1
   useUnscaledTime: 1
+  updateInEditMode: 0
   previewActive: 0
   previewBackupA: {r: 0, g: 0, b: 0, a: 0}
   previewBackupB: {r: 0, g: 0, b: 0, a: 0}
@@ -12155,16 +12203,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5324257215727563838, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5324257215727563838, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
       propertyPath: m_Name
       value: ServerPopUpQuestion
-      objectReference: {fileID: 0}
-    - target: {fileID: 5324257215727563838, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6552633273710327978, guid: 11c8adace981caa46afde90e88e0b54c, type: 3}
       propertyPath: m_IsActive
@@ -13777,3 +13817,4 @@ SceneRoots:
   - {fileID: 1884888384}
   - {fileID: 1031861922}
   - {fileID: 991188525}
+  - {fileID: 689989678}

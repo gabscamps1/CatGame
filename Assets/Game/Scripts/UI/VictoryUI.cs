@@ -4,12 +4,7 @@ using CatGame.Core.Interfaces;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
-
 using CatGame.Core.Data;
-
-
-
 
 public class VictoryUI : MonoBehaviour
 {
@@ -36,12 +31,9 @@ public class VictoryUI : MonoBehaviour
     }
 
     
-    private void Start(){
+    private void Start()
+    {
         audioService = ServiceLocator.Get<IAudioService>();
-
-        
-       
-
     }
 
     private void OnDestroy()
@@ -49,7 +41,7 @@ public class VictoryUI : MonoBehaviour
         EventBus.Unsubscribe<PlayerWonEvent>(UpdateUI); 
     }
 
-     private void UpdateUI(PlayerWonEvent e)
+    private void UpdateUI(PlayerWonEvent e)
     {
         int playerId = e.PlayerId.Id;
 
@@ -74,9 +66,7 @@ public class VictoryUI : MonoBehaviour
             _ => Color.white
         };
 
-        string victoryText = ServiceLocator
-            .Get<ILocalizationService>()
-            .GetTextByID(victoryID);
+        string victoryText = ServiceLocator.Get<ILocalizationService>().GetTextByID(victoryID);
 
         // Atualiza os elementos da interface
         playerImage.sprite = e.PlayerSprite;
@@ -88,7 +78,7 @@ public class VictoryUI : MonoBehaviour
         //playerBG2.color = playerColor;
         stripesImage.color = playerColor;
 
-         audioService.PlayMusic(victoryMusic, false);
+        audioService.PlayMusic(victoryMusic, false);
         victoryRoot.SetActive(true);
     }
 }
