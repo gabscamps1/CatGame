@@ -198,7 +198,7 @@ namespace CatGame.Features.Settings
             // Aplica as configs. SetWindowMode já aplica a resolução quando o modo permite.
             SetWindowMode(settingsData.WindowMode);
             SetVSync(settingsData.Vsync == 1);
-            SetVFX(settingsData.Vsync == 1);
+            SetVFX(settingsData.VFX == 1);
         }
 
         #region NotImplementedYet

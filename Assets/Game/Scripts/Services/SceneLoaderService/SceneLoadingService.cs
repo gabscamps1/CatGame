@@ -779,6 +779,10 @@ namespace CatGame.Services.SceneManagement
                     break;
 
                 case SceneGroupPhase.Finished:
+                    // Quem conectou depois do carregamento e já está nesse grupo não tem nada para carregar.
+                    if (!IsLoading && CurrentSceneGroup == sceneGroup.sceneID)
+                        return;
+
                     if (loadingRoutine != null)
                         StopCoroutine(loadingRoutine);
 
