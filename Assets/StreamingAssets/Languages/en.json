@@ -446,7 +446,11 @@
     },
     {
       "key": "INPUT_RETURN_TO_LOBBY",
-      "value": ""
+      "value": "Go back to the lobby"
+    },
+    {
+      "key": "MATCH_LEAVE_CLIENT",
+      "value": "Return to the lobby?"
     }
   ],
   "dialogues": []

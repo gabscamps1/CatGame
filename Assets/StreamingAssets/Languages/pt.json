@@ -354,7 +354,7 @@
     },
     {
       "key": "INTRO_SKIP",
-      "value": "Pressione qualquer botão para pular."
+      "value": "Pressione espaço para pular."
     },
     {
       "key": "SERVER_MSG_START_3",
@@ -447,6 +447,10 @@
     {
       "key": "INPUT_RETURN_TO_LOBBY",
       "value": "Retornar ao lobby"
+    },
+    {
+      "key": "MATCH_LEAVE_CLIENT",
+      "value": "Deseja retornar ao lobby?"
     }
   ],
   "dialogues": []

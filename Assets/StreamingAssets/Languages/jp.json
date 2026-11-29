@@ -447,6 +447,10 @@
     {
       "key": "INPUT_RETURN_TO_LOBBY",
       "value": ""
+    },
+    {
+      "key": "MATCH_LEAVE_LOBBY",
+      "value": ""
     }
   ],
   "dialogues": []
