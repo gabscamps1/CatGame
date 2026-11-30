@@ -449,7 +449,15 @@
       "value": ""
     },
     {
-      "key": "MATCH_LEAVE_LOBBY",
+      "key": "MATCH_LEAVE_CLIENT",
+      "value": ""
+    },
+    {
+      "key": "EVENT_DARKNESS",
+      "value": ""
+    },
+    {
+      "key": "EVENT_FRUIT_SWAP",
       "value": ""
     }
   ],

@@ -1,6 +1,7 @@
 using CatGame.Core.Data;
 using CatGame.Core.Events;
 using CatGame.Core.Interfaces;
+using CatGame.Features.Gameplay;
 using System;
 using Unity.Netcode;
 using UnityEngine;
@@ -39,6 +40,7 @@ public class PlayerFruitHand : NetworkBehaviour, IPlayerIdConfig
     private float lastDropTime;
 
     private PlayerId playerId = PlayerId.None;
+    private FruitTierPool tierPool; // Troca temporária de tiers, usada pelos eventos. Só no server.
 
     // Informações sobre o estado da mão.
     public byte CurrentTier => state.Value.tier; // 0 = mão vazia
@@ -52,10 +54,15 @@ public class PlayerFruitHand : NetworkBehaviour, IPlayerIdConfig
 
         if (IsServer)
         {
+            tierPool = FruitTierPool.Instance;
+
+            if (tierPool != null)
+                tierPool.OnPoolChanged += FruitTierPool_OnPoolChanged;
+
             state.Value = new HandState
             {
-                tier = catalog.RandomStartTier(),
-                nextFruitTier = catalog.RandomStartTier(),
+                tier = RandomTier(),
+                nextFruitTier = RandomTier(),
                 dropCount = 0
             };            
         }          
@@ -66,6 +73,12 @@ public class PlayerFruitHand : NetworkBehaviour, IPlayerIdConfig
     public override void OnNetworkDespawn()
     {
         state.OnValueChanged -= OnStateChanged;
+
+        if (tierPool != null)
+        {
+            tierPool.OnPoolChanged -= FruitTierPool_OnPoolChanged;
+            tierPool = null;
+        }
     }
 
     private void OnStateChanged(HandState previous, HandState current)
@@ -179,8 +192,42 @@ public class PlayerFruitHand : NetworkBehaviour, IPlayerIdConfig
         state.Value = new HandState 
         { 
             tier = state.Value.nextFruitTier,
-            nextFruitTier = catalog.RandomStartTier(),
+            nextFruitTier = RandomTier(),
             dropCount = sourceDrop 
+        };
+    }
+
+    /// <summary>
+    /// Sorteia o tier da próxima fruta. Durante uma troca de tiers (evento), usa os tiers da troca.
+    /// </summary>
+    private byte RandomTier()
+    {
+        if (tierPool != null && tierPool.TryGetRandomTier(out byte tier))
+        {
+            if (tier >= 1 && tier <= catalog.MaxTier)
+                return tier;
+
+            CatGame.Core.Logger.LogWarning($"[PlayerFruitHand] Tier {tier} não existe no FruitCatalog. Usando o sorteio normal.");
+        }
+
+        return catalog.RandomStartTier();
+    }
+
+    /// <summary>
+    /// A troca de tiers começou ou terminou. Sorteia a próxima fruta de novo, mantendo a fruta que está na mão.
+    /// </summary>
+    private void FruitTierPool_OnPoolChanged()
+    {
+        if (!IsServer || !IsSpawned)
+            return;
+
+        HandState current = state.Value;
+
+        state.Value = new HandState
+        {
+            tier = current.tier,
+            nextFruitTier = RandomTier(),
+            dropCount = current.dropCount
         };
     }
 

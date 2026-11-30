@@ -4,74 +4,78 @@ using CatGame.Core.Interfaces;
 using UnityEngine;
 using CatGame.Core.Enums;
 
-public class MusicPlayer : MonoBehaviour
+namespace CatGame.Features.Audio
 {
-    [Header("Sounds")]
-    [SerializeField] private AudioData MATCH_MUSIC;
-    [SerializeField] private AudioData MATCH_LOSE;
-    [SerializeField] private AudioData mainMenuMusic;
-
-    private IAudioService audioService;
-    private IGameStateService gameStateService;
-
-    private void Awake()
+    public class MusicPlayer : MonoBehaviour
     {
-        audioService = ServiceLocator.Get<IAudioService>();
-        gameStateService = ServiceLocator.Get<IGameStateService>();
+        [Header("Sounds")]
+        [SerializeField] private AudioData MATCH_MUSIC;
+        [SerializeField] private AudioData MATCH_LOSE;
+        [SerializeField] private AudioData mainMenuMusic;
 
-        gameStateService.OnStateChanged += GameStateService_OnStateChanged;
+        private IAudioService audioService;
+        private IGameStateService gameStateService;
 
-        GameStateService_OnStateChanged(gameStateService.CurrentState, gameStateService.CurrentState);
-    }
-
-    private void Start()
-    {
-        if (GameManager.Instance)
-            GameManager.Instance.OnGameStateChanged += GameManager_OnGameStateChanged;
-    }
-
-    private void OnDestroy()
-    {
-        gameStateService.OnStateChanged -= GameStateService_OnStateChanged;
-
-        if (GameManager.Instance)
-            GameManager.Instance.OnGameStateChanged -= GameManager_OnGameStateChanged;
-    }
-
-    private void GameStateService_OnStateChanged(GameState previous, GameState current)
-    {
-        switch (current)
+        private void Awake()
         {
-            case GameState.MainMenu:
-                if (!audioService.IsPlayingThisMusic(MATCH_MUSIC))
-                {
-                    //audioService.StopMusic();
-                    audioService.PlayMusic(mainMenuMusic, true);
-                }          
-                break;
+            audioService = ServiceLocator.Get<IAudioService>();
+            gameStateService = ServiceLocator.Get<IGameStateService>();
 
-            case GameState.Loading:
-                audioService.StopMusic();
-                break;
+            gameStateService.OnStateChanged += GameStateService_OnStateChanged;
+
+            GameStateService_OnStateChanged(gameStateService.CurrentState, gameStateService.CurrentState);
+        }
+
+        private void Start()
+        {
+            if (GameManager.Instance)
+                GameManager.Instance.OnGameStateChanged += GameManager_OnGameStateChanged;
+        }
+
+        private void OnDestroy()
+        {
+            gameStateService.OnStateChanged -= GameStateService_OnStateChanged;
+
+            if (GameManager.Instance)
+                GameManager.Instance.OnGameStateChanged -= GameManager_OnGameStateChanged;
+        }
+
+        private void GameStateService_OnStateChanged(GameState previous, GameState current)
+        {
+            switch (current)
+            {
+                case GameState.MainMenu:
+                    if (!audioService.IsPlayingThisMusic(MATCH_MUSIC))
+                    {
+                        //audioService.StopMusic();
+                        audioService.PlayMusic(mainMenuMusic, true);
+                    }
+                    break;
+
+                case GameState.Loading:
+                    audioService.StopMusic();
+                    break;
+            }
+        }
+
+        private void GameManager_OnGameStateChanged(GameManager.GameState state)
+        {
+            switch (state)
+            {
+                case GameManager.GameState.Playing:
+                    if (!audioService.IsPlayingThisMusic(MATCH_MUSIC))
+                    {
+                        audioService.PlayMusic(MATCH_MUSIC, true);
+                    }
+                    break;
+
+                case GameManager.GameState.GameOver:
+                    audioService.StopMusic();
+                    audioService.PlaySFXClip(MATCH_LOSE, false);
+
+                    break;
+            }
         }
     }
 
-    private void GameManager_OnGameStateChanged(GameManager.GameState state)
-    {
-        switch (state)
-        {
-            case GameManager.GameState.Playing:
-                if (!audioService.IsPlayingThisMusic(MATCH_MUSIC))
-                {
-                    audioService.PlayMusic(MATCH_MUSIC, true);
-                }
-                break;
-
-            case GameManager.GameState.GameOver:
-                audioService.StopMusic();
-                audioService.PlaySFXClip(MATCH_LOSE, false);
-
-                break;
-        }
-    }
 }

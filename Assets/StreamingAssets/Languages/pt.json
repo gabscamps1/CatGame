@@ -451,6 +451,14 @@
     {
       "key": "MATCH_LEAVE_CLIENT",
       "value": "Deseja retornar ao lobby?"
+    },
+    {
+      "key": "EVENT_DARKNESS",
+      "value": "Apagão"
+    },
+    {
+      "key": "EVENT_FRUIT_SWAP",
+      "value": "Troca de Frutas"
     }
   ],
   "dialogues": []

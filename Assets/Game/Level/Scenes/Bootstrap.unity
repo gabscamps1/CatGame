@@ -585,6 +585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatGame.Services.Input.InputActionsService
   inputActionsAsset: {fileID: -944628639613478452, guid: 496f900626af9304cbefc70101c490aa, type: 3}
+  localPlayerCount: 4
 --- !u!1 &1223549522
 GameObject:
   m_ObjectHideFlags: 0

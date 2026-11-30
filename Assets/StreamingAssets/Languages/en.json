@@ -451,6 +451,14 @@
     {
       "key": "MATCH_LEAVE_CLIENT",
       "value": "Return to the lobby?"
+    },
+    {
+      "key": "EVENT_DARKNESS",
+      "value": "Blackout"
+    },
+    {
+      "key": "EVENT_FRUIT_SWAP",
+      "value": "Fruit Swap"
     }
   ],
   "dialogues": []
