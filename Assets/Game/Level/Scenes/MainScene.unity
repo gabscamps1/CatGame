@@ -1919,9 +1919,9 @@ MonoBehaviour:
   autoAspect: 1
   useUnscaledTime: 1
   updateInEditMode: 0
-  previewActive: 0
-  previewBackupA: {r: 0.25244746, g: 0.57547164, b: 0.47984195, a: 1}
-  previewBackupB: {r: 0.15094337, g: 0.096119575, b: 0.096119575, a: 1}
+  previewActive: 1
+  previewBackupA: {r: 0.25244743, g: 0.57547164, b: 0.47984195, a: 1}
+  previewBackupB: {r: 0.15094334, g: 0.096119545, b: 0.096119545, a: 1}
 --- !u!1 &309112445
 GameObject:
   m_ObjectHideFlags: 0
@@ -5984,8 +5984,8 @@ MonoBehaviour:
   timePulseDefeatText: 0.2
   waveStripes: {fileID: 294996332}
   randomPalettes:
-  - colorA: {r: 0.8962264, g: 0.8232877, b: 0.13950695, a: 1}
-    colorB: {r: 0, g: 0, b: 0, a: 1}
+  - colorA: {r: 0.8773585, g: 0.848432, b: 0.5835262, a: 1}
+    colorB: {r: 0.22530258, g: 0.35879228, b: 0.7830189, a: 1}
   - colorA: {r: 0.6981132, g: 0.31283376, b: 0.49441084, a: 1}
     colorB: {r: 0, g: 0, b: 0, a: 1}
   - colorA: {r: 0.25490198, g: 0.6313726, b: 0.52156866, a: 1}
@@ -14009,6 +14009,18 @@ PrefabInstance:
     - target: {fileID: 631517040732747545, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153885161504068246, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
+      propertyPath: m_Color.b
+      value: 0.7137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153885161504068246, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153885161504068246, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
+      propertyPath: m_Color.r
+      value: 0.9921569
       objectReference: {fileID: 0}
     - target: {fileID: 2153396587141206530, guid: d8790969da21b3a46855f8e4f9e56dcd, type: 3}
       propertyPath: m_AnchorMax.y

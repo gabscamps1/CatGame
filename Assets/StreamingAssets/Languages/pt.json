@@ -454,15 +454,19 @@
     },
     {
       "key": "EVENT_DARKNESS",
-      "value": "Apagão"
+      "value": "APAGÃO"
     },
     {
       "key": "EVENT_FRUIT_SWAP",
-      "value": "Troca de Frutas"
+      "value": "CONFUSÃO NAS TENDAS"
     },
     {
       "key": "VICTORY_PLAYER_SCORE",
       "value": "Pontos"
+    },
+    {
+      "key": "INPUT_CHANGE",
+      "value": "Trocar controlador"
     }
   ],
   "dialogues": []

@@ -454,15 +454,19 @@
     },
     {
       "key": "EVENT_DARKNESS",
-      "value": "Blackout"
+      "value": "BLACKOUT"
     },
     {
       "key": "EVENT_FRUIT_SWAP",
-      "value": "Fruit Swap"
+      "value": "NIGHTMARE IN THE KITCHEN"
     },
     {
       "key": "VICTORY_PLAYER_SCORE",
       "value": "Points"
+    },
+    {
+      "key": "INPUT_CHANGE",
+      "value": "Change input"
     }
   ],
   "dialogues": []

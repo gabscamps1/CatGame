@@ -194,7 +194,7 @@
     },
     {
       "key": "POPUP_TEXT",
-      "value": "¿Quieres salir de NEKOPAN Mix!?"
+      "value": "¿Deseas salir de NEKOPAN Mix!?"
     },
     {
       "key": "POPUP_TEXT_EXIT",
@@ -246,7 +246,7 @@
     },
     {
       "key": "SERVER_MSG_EVENT_INCOMING",
-      "value": "¡Un evento comenzará pronto!"
+      "value": "¡Evento iniciado!"
     },
     {
       "key": "CAT_NAME",
@@ -274,7 +274,7 @@
     },
     {
       "key": "PLAYER_DEFEAT",
-      "value": "¡SE ESTROPEÓ...!"
+      "value": "¡SE AGRIÓ!"
     },
     {
       "key": "EVENT_NAME",
@@ -282,23 +282,23 @@
     },
     {
       "key": "EVENT_NAME_LIGHTS_OUT",
-      "value": "Apagón"
+      "value": "APAGÓN"
     },
     {
       "key": "EVENT_NAME_LOW_GRAVITY",
-      "value": "Baja gravedad"
+      "value": "BAJA GRAVEDAD"
     },
     {
       "key": "EVENT_NAME_FOG",
-      "value": "Neblina"
+      "value": "NEBLINA"
     },
     {
       "key": "EVENT_NAME_SALES",
-      "value": "Éxito de ventas"
+      "value": "ÉXITO DE VENTAS"
     },
     {
       "key": "EVENT_NAME_CONFUSION",
-      "value": "Caos en los puestos"
+      "value": "CAOS EN LOS PUESTOS"
     },
     {
       "key": "MATCH_START",
@@ -354,7 +354,7 @@
     },
     {
       "key": "INTRO_SKIP",
-      "value": "Pulsa cualquier botón para saltar."
+      "value": "Pulsa la barra espaciadora para saltar."
     },
     {
       "key": "SERVER_MSG_START_3",
@@ -446,23 +446,27 @@
     },
     {
       "key": "INPUT_RETURN_TO_LOBBY",
-      "value": ""
+      "value": "Volver a la sala"
     },
     {
       "key": "MATCH_LEAVE_CLIENT",
-      "value": ""
+      "value": "¿Deseas volver a la sala?"
     },
     {
       "key": "EVENT_DARKNESS",
-      "value": ""
+      "value": "APAGÓN"
     },
     {
       "key": "EVENT_FRUIT_SWAP",
-      "value": ""
+      "value": "CAOS EN LOS PUESTOS"
     },
     {
       "key": "VICTORY_PLAYER_SCORE",
-      "value": ""
+      "value": "Puntos"
+    },
+    {
+      "key": "INPUT_CHANGE",
+      "value": "Cambiar controlador"
     }
   ],
   "dialogues": []
