@@ -27,10 +27,15 @@ public class GameManager : NetworkBehaviour
     private readonly NetworkList<PlayerId> playerLost = new();
 
     // Game State Settings
-    public enum GameState : byte { NotInit, Playing, GameOver }
+    public enum GameState : byte { NotInit, Playing, Ending, GameOver }
     private readonly NetworkVariable<GameState> serverGameState = new(GameState.NotInit);
     private GameState localGameState = GameState.NotInit;
     public event Action<GameState> OnGameStateChanged;
+
+    [Header("Fim da partida")]
+    [SerializeField, Min(0.1f)] private float settleTime = 0.5f; // Tempo que as frutas precisam ficar paradas.
+    [SerializeField, Min(0.01f)] private float settleSpeed = 0.2f; // Abaixo dessa velocidade a fruta conta como parada.
+    [SerializeField, Min(1f)] private float maxEndingTime = 5f; // Espera máxima antes do GameOver.
 
 
     private IPlayerRegistry playerRegistry;
@@ -126,6 +131,11 @@ public class GameManager : NetworkBehaviour
     public void PlayerGameOver(PlayerId player)
     {
         if (!IsSpawned || !IsServer || playerLost.Contains(player) || player == PlayerId.None) return;
+
+        // Com a partida encerrada ninguém perde mais, nem quem sair do jogo.
+        if (serverGameState.Value == GameState.Ending || serverGameState.Value == GameState.GameOver)
+            return;
+
         playerLost.Add(player);
 
         // Confere se o jogo acabou.
@@ -137,10 +147,64 @@ public class GameManager : NetworkBehaviour
         }
 
         if (playerRegistry.Players.Count > 0 && playerLostCount >= playerRegistry.Players.Count - 1)    
-            GameOver();      
+            EndMatch();
     }
 
-    public void GameOver()
+    /// <summary>
+    /// Encerra a partida. Espera as últimas frutas pararem antes do GameOver.
+    /// </summary>
+    public void EndMatch()
+    {
+        if (!IsSpawned || !IsServer)
+            return;
+
+        // Antes de começar não há frutas para esperar.
+        if (serverGameState.Value == GameState.NotInit)
+        {
+            GameOver();
+            return;
+        }
+
+        if (serverGameState.Value != GameState.Playing)
+            return;
+
+        serverGameState.Value = GameState.Ending;
+        StartCoroutine(WaitFruitsToSettle());
+    }
+
+    private IEnumerator WaitFruitsToSettle()
+    {
+        float elapsed = 0f;
+        float settledElapsed = 0f;
+
+        while (elapsed < maxEndingTime && settledElapsed < settleTime)
+        {
+            yield return null;
+
+            elapsed += Time.deltaTime;
+            settledElapsed = AreFruitsSettled() ? settledElapsed + Time.deltaTime : 0f;
+        }
+
+        GameOver();
+    }
+
+    private bool AreFruitsSettled()
+    {
+        float maxSpeed = settleSpeed * settleSpeed;
+
+        foreach (FruitWorld fruit in FruitWorld.Active)
+        {
+            if (!fruit.IsSpawned)
+                continue;
+
+            if (fruit.IsFalling || fruit.IsMerging || fruit.Velocity.sqrMagnitude > maxSpeed)
+                return false;
+        }
+
+        return true;
+    }
+
+    private void GameOver()
     {
         if (!IsSpawned || !NetworkManager.IsServer || serverGameState.Value == GameState.GameOver) return;        
         serverGameState.Value = GameState.GameOver;

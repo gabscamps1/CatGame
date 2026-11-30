@@ -140,6 +140,7 @@ namespace CatGame.Features.Events
                     break;
 
                 case GameManager.GameState.NotInit:
+                case GameManager.GameState.Ending:
                 case GameManager.GameState.GameOver:
                     StopEvents();
                     break;

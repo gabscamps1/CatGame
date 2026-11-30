@@ -41,9 +41,7 @@ public class FruitWorld : NetworkBehaviour
     public Vector2 Position => body.position;
     public Vector2 Velocity => body.linearVelocity;
     public float WorldRadius => fruitCollider.radius * Mathf.Abs(transform.lossyScale.x);
-
-    public float TimeInCollision { get; private set; }
-    private bool stayInCollision = false;
+    public bool IsFalling => IsDroppedByHand && !hasLanded; // Saiu da mão e ainda não encostou em nada.
 
     [SerializeField] private FruitCatalog catalog;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -155,11 +153,6 @@ public class FruitWorld : NetworkBehaviour
         if (Time.time - spawnTime > maxAirTime) NotifyLanded();
     }
 
-    private void Update()
-    {
-        IncressTimer();
-    }
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (!IsServer || !IsSpawned || isMerging) return;
@@ -224,41 +217,6 @@ public class FruitWorld : NetworkBehaviour
     {
         return PlayerRegistry.TryGetActor(playerOwner.Value, out IPlayerActor actor) ? actor.Hand : null;
     }
-
-    #region Trigger
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (!collision.TryGetComponent(out GlassMaxHeight glass))
-            return;
-
-        stayInCollision = true;
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (!collision.TryGetComponent(out GlassMaxHeight glass))
-            return;
-
-        stayInCollision = false;
-        ResetTimer();
-    }
-
-    private void IncressTimer()
-    {
-        if (!stayInCollision)
-            return;
-
-        TimeInCollision += Time.deltaTime;
-    }
-
-    public void ResetTimer()
-    {
-        TimeInCollision = 0;
-    }
-
-    #endregion
-
 
     private void GameManager_OnPlayerLost(PlayerId playerId)
     {

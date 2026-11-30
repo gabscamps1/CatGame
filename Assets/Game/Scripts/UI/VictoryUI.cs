@@ -5,17 +5,30 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using CatGame.Core.Data;
+using System;
 
 public class VictoryUI : MonoBehaviour
 {
-    [SerializeField] private Image playerImage;
-    [SerializeField] private RawImage stripesImage;
-    [SerializeField] private Image playerBG;
-    [SerializeField] private Image playerBG2;
-    [SerializeField] private TextMeshProUGUI playerText;
-    [SerializeField] private GameObject victoryRoot;
-    [SerializeField] private string victoryID;
+    [Serializable]
+    public class PlayerUI
+    {
+        public GameObject root;
+        public Image playerImage;
+        public TextMeshProUGUI playerText;
+    }
 
+    [SerializeField] private GameObject victoryRoot;
+    [SerializeField] private RawImage stripesImage;
+
+    [Header("Players Settings")]
+    [SerializeField] private PlayerUI[] playerUI;
+    [SerializeField] private TextMeshProUGUI playerScoreTMP;
+
+    [Header("Localization")]
+    [SerializeField] private string victoryID;
+    [SerializeField] private string scoreID;
+
+    [Header("Colors")]
     [SerializeField] private Color colorP1 = new Color(255f, 0f, 0f);
     [SerializeField] private Color colorP2 = new Color(255f, 0f, 0f);
     [SerializeField] private Color colorP3 = new Color(255f, 0f, 0f);
@@ -23,6 +36,7 @@ public class VictoryUI : MonoBehaviour
 
     [Header("Sounds")]
     [SerializeField] private AudioData victoryMusic;
+
     private IAudioService audioService;
 
     private void Awake()
@@ -43,21 +57,33 @@ public class VictoryUI : MonoBehaviour
 
     private void UpdateUI(PlayerWonEvent e)
     {
-        int playerId = e.PlayerId.Id;
+        // Sem jogadores não há vencedor para mostrar.
+        if (e.Players == null || e.Players.Length == 0)
+            return;
 
-        Debug.Log(playerId);
-
-        string player = playerId switch
+        for (int i = 0; i < playerUI.Length; i++)
         {
-            0 => "P1",
-            1 => "P2",
-            2 => "P3",
-            3 => "P4",
-            _ => ""
-        };
+            // Esconde os espaços que sobram quando há menos jogadores que espaços na UI.
+            bool hasPlayer = i < e.Players.Length;
+
+            if (i != 0)
+                playerUI[i].root.SetActive(hasPlayer);
+
+            if (!hasPlayer)
+                continue;
+
+            playerUI[i].playerImage.sprite = e.Players[i].PlayerSprite;
+
+            // O texto do player vencedor é alterado depois.
+            if (i != 0)
+                playerUI[i].playerText.text = $"P{e.Players[i].PlayerId.Id + 1}";
+        }
+
+        PlayerWonEvent.PlayerEntry mvp = e.Players[0];
+        int mvpId = mvp.PlayerId.Id;
 
         // Obtém a cor correspondente ao ID do jogador
-        Color playerColor = playerId switch
+        Color playerColor = mvpId switch
         {
             0 => colorP1,
             1 => colorP2,
@@ -66,16 +92,17 @@ public class VictoryUI : MonoBehaviour
             _ => Color.white
         };
 
-        string victoryText = ServiceLocator.Get<ILocalizationService>().GetTextByID(victoryID);
+        ILocalizationService localizationService = ServiceLocator.Get<ILocalizationService>();
+        string victoryText = localizationService.GetTextByID(victoryID);
+        string scoreText = localizationService.GetTextByID(scoreID);
 
         // Atualiza os elementos da interface
-        playerImage.sprite = e.PlayerSprite;
+        TextMeshProUGUI mvpText = playerUI[0].playerText;
+        mvpText.text = $"P{mvp.PlayerId.Id + 1} {victoryText}";
+        mvpText.color = playerColor;
 
-        playerText.text = $"{player} {victoryText}";
-        playerText.color = playerColor;
+        playerScoreTMP.text = $"{mvp.PlayerScore} {scoreText}";
 
-        //playerBG.color = playerColor;
-        //playerBG2.color = playerColor;
         stripesImage.color = playerColor;
 
         audioService.PlayMusic(victoryMusic, false);

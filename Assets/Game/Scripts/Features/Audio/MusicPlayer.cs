@@ -45,7 +45,7 @@ namespace CatGame.Features.Audio
             switch (current)
             {
                 case GameState.MainMenu:
-                    if (!audioService.IsPlayingThisMusic(MATCH_MUSIC))
+                    if (!audioService.IsPlayingThisMusic(mainMenuMusic))
                     {
                         //audioService.StopMusic();
                         audioService.PlayMusic(mainMenuMusic, true);

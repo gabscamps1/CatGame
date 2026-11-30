@@ -269,7 +269,6 @@ namespace CatGame.Features.AI
                 return null;
 
             Bounds dropBounds = glassArea.MovementBounds.bounds;
-            float timeToLose = glassArea.MaxHeight != null ? Mathf.Max(0.01f, glassArea.MaxHeight.TimeToLose) : 0f;
 
             GlassSnapshot snapshot = new(radius)
             {
@@ -290,7 +289,9 @@ namespace CatGame.Features.AI
                 if (!fruit.IsSpawned || fruit.IsMerging || fruit.PlayerOwner != playerId)
                     continue;
 
-                float dangerTime = timeToLose > 0f ? Mathf.Clamp01(fruit.TimeInCollision / timeToLose) : 0f;
+                // Toda fruta que conta na zona recebe o progresso do timer do pote.
+                GlassMaxHeight maxHeight = glassArea.MaxHeight;
+                float dangerTime = maxHeight != null && maxHeight.IsCounting(fruit) ? maxHeight.DangerProgress : 0f;
                 snapshot.Fruits.Add(new SnapshotFruit(fruit.Position, fruit.WorldRadius, fruit.Tier, dangerTime));
             }
 

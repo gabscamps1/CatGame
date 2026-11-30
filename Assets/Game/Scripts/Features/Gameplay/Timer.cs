@@ -64,6 +64,7 @@ public class Timer : NetworkBehaviour
                 StartTimer();
                 break;
 
+            case GameManager.GameState.Ending:
             case GameManager.GameState.GameOver:
                 StopTimer();
                 break;
@@ -100,7 +101,7 @@ public class Timer : NetworkBehaviour
         if (timerCountInt.Value > 0 || GameManager.Instance.GetGameState() != GameManager.GameState.Playing) 
             return;
 
-        GameManager.Instance.GameOver();
+        GameManager.Instance.EndMatch();
         ServerMessageManager.Instance.ShowClientMessageRpc(MessageID.TimeOver);
     }
 }

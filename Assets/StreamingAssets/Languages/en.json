@@ -459,6 +459,10 @@
     {
       "key": "EVENT_FRUIT_SWAP",
       "value": "Fruit Swap"
+    },
+    {
+      "key": "VICTORY_PLAYER_SCORE",
+      "value": "Points"
     }
   ],
   "dialogues": []

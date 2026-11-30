@@ -1,5 +1,4 @@
-﻿
-using CatGame.Core.Events;
+﻿using CatGame.Core.Events;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -47,12 +46,41 @@ namespace CatGame.UI
             crowObject.SetActive(false);
         }
 
+        private void Start()
+        {
+            GameManager.Instance.OnGameStateChanged += GameManager_OnGameStateChanged;
+        }
+
+        private void OnDisable()
+        {
+            // Desativar no meio do efeito deixaria o texto aumentado.
+            popCoroutine = null;
+            score.color = baseTextColor;
+            score.rectTransform.localScale = baseScale;
+        }
+
         private void OnDestroy()
         {
             EventBus.Unsubscribe<LeaderChangedEvent>(EventBus_ActiveCrow);
             EventBus.Unsubscribe<NextFruitChangedEvent>(EventBus_UpdateNextFruit);
             EventBus.Unsubscribe<ScoreChangedEvent>(EventBus_UpdateScore);
             EventBus.Unsubscribe<ClientPingChangedEvent>(EventBus_UpdatePing);
+
+            GameManager.Instance.OnGameStateChanged -= GameManager_OnGameStateChanged;
+        }
+
+        private void GameManager_OnGameStateChanged(GameManager.GameState gameState)
+        {
+            switch (gameState)
+            {
+                case GameManager.GameState.NotInit:
+                    gameObject.SetActive(true);
+                    break;
+
+                case GameManager.GameState.GameOver:
+                    gameObject.SetActive(false);
+                    break;
+            }
         }
 
         private void EventBus_ActiveCrow(LeaderChangedEvent e)
@@ -77,6 +105,10 @@ namespace CatGame.UI
                 return;
 
             score.text = e.ScoreAmount.ToString();
+
+            // Desativado, só atualiza o texto.
+            if (!isActiveAndEnabled)
+                return;
 
             if (popCoroutine != null)
                 StopCoroutine(popCoroutine);

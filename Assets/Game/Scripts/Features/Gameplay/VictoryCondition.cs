@@ -6,6 +6,7 @@ using CatGame.Core.Interfaces;
 using CatGame.Features.CharacterSelection;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class VictoryCondition  : MonoBehaviour
@@ -71,7 +72,7 @@ public class VictoryCondition  : MonoBehaviour
         // Delay para a mensagem aparecer.
         yield return new WaitForSeconds(delayToShowVictoryUI);
 
-        GetWinner();
+        GetWinnerOrder();
         StartCoroutine(WaitToShowEndUI());
     }
 
@@ -125,47 +126,36 @@ public class VictoryCondition  : MonoBehaviour
         }
     }
 
-    private void ComputeWinner()
+    private void GetWinnerOrder()
     {
+        // Quem não perdeu fica na frente, da maior pontuação para a menor.
+        List<PlayerInfo> ranking = playerRegistry.Players
+            .Where(player => !GameManager.Instance.PlayerLost.Contains(player.playerId))
+            .OrderByDescending(player => ScoreManager.Instance.GetScore(player.playerId))
+            .ThenBy(player => player.playerId.Id)
+            .ToList();
 
-    }
-
-    private void GetWinner()
-    {
-        PlayerId mvp = PlayerId.None;
-        int mvpScore = -1;
-
-        // Itera sobre os player que est�o dentro do jogo
-        foreach (PlayerInfo player in playerRegistry.Players)
+        // Quem perdeu vem depois, do último a perder para o primeiro.
+        for (int i = GameManager.Instance.PlayerLost.Count - 1; i >= 0; i--)
         {
-            PlayerId playerId = player.playerId;
-
-            // Se o player perdeu, ignora na contagem final.
-            if (GameManager.Instance.PlayerLost.Contains(playerId))
-                continue;
-
-            int scoreIndex = ScoreManager.Instance.ScoreEntrys.FindIndex(x => x.playerId == playerId);
-
-            int playerScore = scoreIndex >= 0
-                ? (int)ScoreManager.Instance.ScoreEntrys[scoreIndex].score
-                : 0; // Se o player n�o tiver score, deixa ele com 0 para a verifica��o.
-
-            // Pega o player com a maior pontua��o sobre os players restantes.
-            if (playerScore > mvpScore)
-            {
-                mvpScore = playerScore;
-                mvp = playerId;
-            }            
+            if (playerRegistry.TryGetPlayerInfo(GameManager.Instance.PlayerLost[i], out PlayerInfo lostPlayer))
+                ranking.Add(lostPlayer);
         }
 
-        // Pega o mvp.
-        if (!playerRegistry.TryGetPlayerInfo(mvp, out PlayerInfo mvpInfo))
-            return;
+        PlayerWonEvent.PlayerEntry[] players = ranking
+            .Select(player => new PlayerWonEvent.PlayerEntry(GetPortrait(player.characterId), player.playerId, ScoreManager.Instance.GetScore(player.playerId)))
+            .ToArray();
 
-        if (!characterCatalog.TryGet(mvpInfo.characterId, out CharacterCatalog.Entry catalogEntry))
-            return;
+        // Anuncia a ordem final, do primeiro ao último.
+        EventBus.Publish(new PlayerWonEvent(players));
+    }
 
-        // Anuncia o vencedor.
-        EventBus.Publish(new PlayerWonEvent(catalogEntry.Portrait, mvp));
+    private Sprite GetPortrait(ushort characterId)
+    {
+        if (characterCatalog.TryGet(characterId, out CharacterCatalog.Entry catalogEntry))
+            return catalogEntry.Portrait;
+
+        CatGame.Core.Logger.LogWarning($"[VictoryCondition] Personagem {characterId} não encontrado no catálogo.");
+        return null;
     }
 }

@@ -49,6 +49,7 @@ public class AimLineController : MonoBehaviour
         switch (currentState)
         {
             case GameManager.GameState.NotInit:
+            case GameManager.GameState.Ending:
             case GameManager.GameState.GameOver:
                 gameObject.SetActive(false);
                 break;

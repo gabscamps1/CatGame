@@ -30,7 +30,8 @@ public class ScoreManager : NetworkBehaviour
 
     public static ScoreManager Instance;
 
-    public readonly List<ScoreEntry> ScoreEntrys = new();
+    public IReadOnlyList<ScoreEntry> ScoreEntrys => scoreEntryCache;
+    private readonly List<ScoreEntry> scoreEntryCache = new();
     private readonly NetworkList<ScoreEntry> scoreEntrys = new();
 
     public event Action<ScoreEntry> OnScoreChanged;
@@ -63,6 +64,12 @@ public class ScoreManager : NetworkBehaviour
         if (!IsServer || !IsSpawned || score < 0) 
             return;
 
+        // Pontua durante a partida e na espera das últimas frutas.
+        GameManager.GameState gameState = GameManager.Instance.GetGameState();
+
+        if (gameState != GameManager.GameState.Playing && gameState != GameManager.GameState.Ending)
+            return;
+
         int index = -1;
 
         for (int i = 0; i < scoreEntrys.Count; i++)
@@ -89,12 +96,18 @@ public class ScoreManager : NetworkBehaviour
         scoreEntrys[index] = newScore;
     }
 
+    public uint GetScore(PlayerId playerId)
+    {
+        int scoreIndex = scoreEntryCache.FindIndex(x => x.playerId == playerId);
+        return scoreIndex >= 0 ? scoreEntryCache[scoreIndex].score : 0;
+    }
+
     private void Scores_OnListChanged(NetworkListEvent<ScoreEntry> changeEvent)
     {
-        ScoreEntrys.Clear();
+        scoreEntryCache.Clear();
 
         foreach (ScoreEntry entry in scoreEntrys)
-            ScoreEntrys.Add(entry);
+            scoreEntryCache.Add(entry);
 
         switch (changeEvent.Type)
         {
@@ -107,7 +120,7 @@ public class ScoreManager : NetworkBehaviour
 
             // Eventos de remoções e sincronização completa, avisa o score atual de todos.
             default:
-                foreach (ScoreEntry entry in ScoreEntrys)
+                foreach (ScoreEntry entry in scoreEntryCache)
                     OnScoreChanged?.Invoke(entry);
                 break;
         }
