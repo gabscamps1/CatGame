@@ -1,44 +1,62 @@
 using UnityEngine;
-using CatGame.Core.Interfaces;
-using CatGame.Core.Data;
-using CatGame.Core;
 using CatGame.Capabilities.UISystem;
 
 namespace CatGame.Features.Settings
 {
     public class SettingsController : BaseUIScreen
     {
-        [Header("References")]
-        [SerializeField] private VideoSettings videoSettings;
-        [SerializeField] private GameplaySettings gameplaySettings;
-        [SerializeField] private AudioSettings audioSettings;
+        // Gameplay.
+        [SerializeField] private GameplaySettingsView gameplayView;
+        private GameplaySettingsModel gameplayModel;
+        private GameplaySettingsPresenter gameplayPresenter;
 
-        private ISaveSettingsService settingsService;
+        // Video.
+        [SerializeField] private VideoSettingsView videoView;
+        private VideoSettingsModel videoModel;
+        private VideoSettingsPresenter videoPresenter;
 
-        private void Awake()
+        // Audio.
+        [SerializeField] private AudioSettingsView audioView;
+        private AudioSettingsModel audioModel;
+        private AudioSettingsPresenter audioPresenter;
+
+        /// <summary>
+        /// Cria os presenters usando os models do SettingsInitializer.
+        /// </summary>
+        private void Start()
         {
-            settingsService = ServiceLocator.Get<ISaveSettingsService>();
+            if (!SettingsInitializer.IsInitialized)
+            {
+                Core.Logger.LogError($"[{nameof(SettingsController)}] As configurações não foram inicializadas pelo {nameof(SettingsInitializer)}");
+                return;
+            }
+
+            gameplayModel = SettingsInitializer.GameplayModel;
+            gameplayPresenter = new GameplaySettingsPresenter(gameplayModel, gameplayView);
+
+            videoModel = SettingsInitializer.VideoModel;
+            videoPresenter = new VideoSettingsPresenter(videoModel, videoView);
+
+            audioModel = SettingsInitializer.AudioModel;
+            audioPresenter = new AudioSettingsPresenter(audioModel, audioView);
         }
 
+        /// <summary>
+        /// Remove as inscrições dos presenters nos eventos.
+        /// </summary>
+        private void OnDestroy()
+        {
+            gameplayPresenter?.Dispose();
+            videoPresenter?.Dispose();
+            audioPresenter?.Dispose();
+        }
+
+        /// <summary>
+        /// Salva as configurações ao fechar o menu de opções.
+        /// </summary>
         protected override void OnBeforeHide()
         {
-            SettingsData settingsData = new()
-            {
-                WindowMode = videoSettings.WindowModeIndex,
-                Resolution = videoSettings.ResolutionIndex,
-                Vsync = videoSettings.VSyncIndex,
-                VFX = videoSettings.VFXIndex,
-
-                Language = gameplaySettings.SelectedLanguage,
-
-                MasterVolume = audioSettings.MasterVolumePercentage,
-                MusicVolume = audioSettings.MusicVolumePercentage,
-                SFXVolume = audioSettings.SFXVolumePercentage,
-                VoiceVolume = audioSettings.VoiceVolumePercentage,
-            };
-
-            // Faz o save das configurações ao desativar o menu de opções.
-            settingsService.Save(settingsData);
+            SettingsInitializer.SaveSettings();
         }
     }
 }

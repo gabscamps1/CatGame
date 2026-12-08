@@ -463,6 +463,22 @@
     {
       "key": "VICTORY_PLAYER_SCORE",
       "value": ""
+    },
+    {
+      "key": "INPUT_CHANGE",
+      "value": ""
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN",
+      "value": ""
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN_WINDOW",
+      "value": ""
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_WINDOW",
+      "value": ""
     }
   ],
   "dialogues": []

@@ -467,6 +467,18 @@
     {
       "key": "INPUT_CHANGE",
       "value": "Trocar controlador"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN",
+      "value": "Tela cheia exclusiva"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN_WINDOW",
+      "value": "Tela cheia em janela"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_WINDOW",
+      "value": "Em janela"
     }
   ],
   "dialogues": []

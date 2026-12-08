@@ -467,6 +467,18 @@
     {
       "key": "INPUT_CHANGE",
       "value": "Cambiar controlador"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN",
+      "value": ""
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN_WINDOW",
+      "value": ""
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_WINDOW",
+      "value": ""
     }
   ],
   "dialogues": []

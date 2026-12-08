@@ -20,12 +20,6 @@ namespace CatGame.Features.Localization
                 localizationService.OnLocalizationChanged += LocalizationManager_OnLocalizationChanged;
         }
 
-#if UNITY_EDITOR
-        private void OnEnable()
-        {
-            localizationService.OnLocalizationChanged += LocalizationManager_OnLocalizationChanged;
-        }
-#endif
         private void OnDestroy()
         {
             localizationService.OnLocalizationChanged -= LocalizationManager_OnLocalizationChanged;

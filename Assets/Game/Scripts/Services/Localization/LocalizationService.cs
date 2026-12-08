@@ -28,15 +28,6 @@ namespace CatGame.Services.Localization
         public string CurrentLanguage { get; private set; }
 
         private readonly Dictionary<string, string> languageData = new();
-        private readonly ISaveSettingsService settingsService;
-
-        public LocalizationService()
-        {
-            settingsService = ServiceLocator.Get<ISaveSettingsService>();
-
-            string language = settingsService.Load().Language;
-            LoadLanguage(language);
-        }
 
         private string GetLanguagePath(string language)
         {
@@ -46,6 +37,8 @@ namespace CatGame.Services.Localization
                 "Portuguese" => "pt.json",
                 "Spanish" => "es.json",
                 "Japanese" => "jp.json",
+                "Korean" => "kr.json",
+                "Chinese" => "cn.json",
                 _ => "en.json"
             };
 
@@ -60,7 +53,7 @@ namespace CatGame.Services.Localization
 
             if (!File.Exists(path))
             {
-                Core.Logger.LogWarning($"Path [{path}] n„o existe.");
+                Core.Logger.LogWarning($"Path [{path}] n√£o existe.");
                 return;
             }
 

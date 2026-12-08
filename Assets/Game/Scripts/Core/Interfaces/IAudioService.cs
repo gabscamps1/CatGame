@@ -17,6 +17,10 @@ namespace CatGame.Core.Interfaces
         public void SetMusicVolume(float value);
         public void SetSFXVolume(float value);
         public void SetVoiceVolume(float value);
+        public float GetMasterVolume();
+        public float GetMusicVolume();
+        public float GetSFXVolume();
+        public float GetVoiceVolume();
     }
 }
 

@@ -467,6 +467,18 @@
     {
       "key": "INPUT_CHANGE",
       "value": "Change input"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN",
+      "value": "Exclusive Fullscreen"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_FULLSCREEN_WINDOW",
+      "value": "Windowed Fullscreen"
+    },
+    {
+      "key": "OPTIONS_WINDOW_MODE_WINDOW",
+      "value": "Windowed"
     }
   ],
   "dialogues": []

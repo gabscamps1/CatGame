@@ -906,6 +906,7 @@ GameObject:
   m_Component:
   - component: {fileID: 470091371574259415}
   - component: {fileID: 852016481638379906}
+  - component: {fileID: 3768980682200613592}
   m_Layer: 0
   m_Name: PauseContentSound_Tab
   m_TagString: Untagged
@@ -962,6 +963,22 @@ MonoBehaviour:
   - <Element>k__BackingField: {fileID: 4740529144828118656}
     <PlayInParallel>k__BackingField: 1
     <Delay>k__BackingField: 0
+--- !u!114 &3768980682200613592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185945592204976927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 123552df6ac09cc4da2d240da1df0f09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Settings.AudioSettingsView
+  masterVolumeSlider: {fileID: 6633289368756150725}
+  musicVolumeSlider: {fileID: 7964514056958743601}
+  sfxVolumeSlider: {fileID: 26741880098640354}
+  voiceVolumeSlider: {fileID: 3874227815629817677}
 --- !u!1 &1202265583312451814
 GameObject:
   m_ObjectHideFlags: 0
@@ -2714,9 +2731,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8094888135761579224}
   - component: {fileID: 4825928763964613362}
-  - component: {fileID: 719792527770837062}
-  - component: {fileID: 6881199555094386846}
-  - component: {fileID: 7303872691726093758}
   m_Layer: 0
   m_Name: OPTIONS
   m_TagString: Untagged
@@ -2760,54 +2774,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Settings.SettingsController
   animationStepsToShow: []
   animationStepsToHide: []
-  videoSettings: {fileID: 719792527770837062}
-  gameplaySettings: {fileID: 6881199555094386846}
-  audioSettings: {fileID: 7303872691726093758}
---- !u!114 &719792527770837062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3529908427984294475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d957e558af2581d4383d5413f3f7739f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatGame.SettingsManagement.VideoSettings
-  resolutionDropdown: {fileID: 2530280121354161544}
-  windowModeDropdown: {fileID: 4813731052108188883}
-  vSyncToggle: {fileID: 8726978253818379247}
-  vfxToggle: {fileID: 6897633686291999659}
---- !u!114 &6881199555094386846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3529908427984294475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ec61731911f27e499ab992945bd8ea4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Settings.GameplaySettings
-  languageDropdown: {fileID: 5968056425806930594}
---- !u!114 &7303872691726093758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3529908427984294475}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dad19e766d980543a4f71578cc5e773, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Settings.AudioSettings
-  masterVolumeSlider: {fileID: 6633289368756150725}
-  musicVolumeSlider: {fileID: 7964514056958743601}
-  sfxVolumeSlider: {fileID: 26741880098640354}
-  voiceVolumeSlider: {fileID: 3874227815629817677}
+  gameplayView: {fileID: 6495161250707890034}
+  videoView: {fileID: 7300771847560311086}
+  audioView: {fileID: 3768980682200613592}
 --- !u!1 &3561363817718646182
 GameObject:
   m_ObjectHideFlags: 0
@@ -3290,6 +3259,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7296795387783637195}
   - component: {fileID: 435327061034626205}
+  - component: {fileID: 7300771847560311086}
+  - component: {fileID: 6495161250707890034}
   m_Layer: 0
   m_Name: PauseContentVideo_Tab
   m_TagString: Untagged
@@ -3347,6 +3318,37 @@ MonoBehaviour:
   - <Element>k__BackingField: {fileID: 4740529144828118656}
     <PlayInParallel>k__BackingField: 1
     <Delay>k__BackingField: 0
+--- !u!114 &7300771847560311086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4243456134541712989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2547a0169168a534cb4d697d6be041e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Settings.VideoSettingsView
+  resolutionDropdown: {fileID: 2530280121354161544}
+  windowModeDropdown: {fileID: 4813731052108188883}
+  vSyncToggle: {fileID: 8726978253818379247}
+  exclusiveFullScreenID: OPTIONS_WINDOW_MODE_FULLSCREEN
+  fullScreenID: OPTIONS_WINDOW_MODE_FULLSCREEN_WINDOW
+  windowID: OPTIONS_WINDOW_MODE_WINDOW
+--- !u!114 &6495161250707890034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4243456134541712989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61aa3e7605af00147b785701c6b11760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Scripts.Features.Settings.GameplaySettingsView
+  languageDropdown: {fileID: 5968056425806930594}
 --- !u!1 &4250117933539702591
 GameObject:
   m_ObjectHideFlags: 0
@@ -5647,7 +5649,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 622.5333, y: -83.33333}
-  m_SizeDelta: {x: 83, y: 50}
+  m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5070779708238192205
 CanvasRenderer:

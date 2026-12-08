@@ -86,6 +86,8 @@ namespace CatGame.Capabilities.UISystem
             if (!TryChangeValue(goingValue))
                 return;
 
+            audioService?.PlaySFXClip(onValueChangeSound, false);
+
             OnValueChanged?.Invoke(this, new ValueChangedEvent(goingValue));
         }
 
@@ -99,6 +101,8 @@ namespace CatGame.Capabilities.UISystem
 
             if (!TryChangeValue(goingValue))
                 return;
+
+            audioService?.PlaySFXClip(onValueChangeSound, false);
 
             OnValueChanged?.Invoke(this, new ValueChangedEvent(goingValue));
         }
@@ -116,8 +120,6 @@ namespace CatGame.Capabilities.UISystem
             selectedValue = newValue;
             valueText.text = valueList[selectedValue];
 
-            // Dispara o som de mudança de valor
-            audioService?.PlaySFXClip(onValueChangeSound, false);
             return true;
         }
 
@@ -146,7 +148,7 @@ namespace CatGame.Capabilities.UISystem
 
             IPlayerInputController inputController = ServiceLocator.Get<IInputService>().GetInputFromLocalPlayer(player.Id);
             inputController.Navigation.performed -= Navigation_performed;
-            inputController.Navigation.canceled -= Navigation_performed;
+            inputController.Navigation.canceled -= Navigation_canceled;
         }
 
         public override void SetOptionInteractable(bool value)

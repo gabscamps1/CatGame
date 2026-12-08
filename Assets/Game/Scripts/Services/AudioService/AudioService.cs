@@ -10,6 +10,11 @@ namespace CatGame.Services.AudioManagement
 {
     public class AudioService : MonoBehaviour, IAudioService
     {
+        private const string MASTER_VOLUME = "MasterVol";
+        private const string MUSIC_VOLUME = "MusicVol";
+        private const string SFX_VOLUME = "SFXVol";
+        private const string VOICE_VOLUME = "VoiceVol";
+
         [Header("Audio Settings")]
         [SerializeField] private AudioMixer audioMixer;
 
@@ -321,23 +326,43 @@ namespace CatGame.Services.AudioManagement
 
         public void SetMasterVolume(float value)
         {
-            audioMixer.SetFloat("MasterVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
+            audioMixer.SetFloat(MASTER_VOLUME, Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
         }
 
         public void SetMusicVolume(float value)
         {
-            audioMixer.SetFloat("MusicVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
+            audioMixer.SetFloat(MUSIC_VOLUME, Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
         }
 
         public void SetSFXVolume(float value)
         {
-            audioMixer.SetFloat("SFXVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
+            audioMixer.SetFloat(SFX_VOLUME, Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
         }
 
         public void SetVoiceVolume(float value)
         {
-            audioMixer.SetFloat("VoiceVol", Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
-        }   
+            audioMixer.SetFloat(VOICE_VOLUME, Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f);
+        }
+
+        public float GetMasterVolume()
+        {
+            return audioMixer.GetFloat(MASTER_VOLUME, out float value) ? value : 0;
+        }
+
+        public float GetMusicVolume()
+        {
+            return audioMixer.GetFloat(MUSIC_VOLUME, out float value) ? value : 0;
+        }
+
+        public float GetSFXVolume()
+        {
+            return audioMixer.GetFloat(SFX_VOLUME, out float value) ? value : 0;
+        }
+
+        public float GetVoiceVolume()
+        {
+            return audioMixer.GetFloat(VOICE_VOLUME, out float value) ? value : 0;
+        }
 
         #endregion
     }

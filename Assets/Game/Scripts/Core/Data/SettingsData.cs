@@ -4,8 +4,8 @@ namespace CatGame.Core.Data
     {
         // Video.
         public int WindowMode;
-        public int Resolution;
-        public int VFX;
+        public int ResolutionWidth;
+        public int ResolutionHeight;
         public int Vsync;
 
         // Gameplay.
