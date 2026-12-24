@@ -6,6 +6,9 @@ using CatGame.Services.Register;
 using CatGame.Services.Settings;
 using CatGame.Services.Localization;
 using CatGame.Services.UISystem;
+using CatGame.Services.Achievements;
+using CatGame.Services.Steam;
+using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
 using CatGame.Core.Enums; // Usado fora do UnityEditor.
 using CatGame.Core;
@@ -23,6 +26,10 @@ namespace CatGame.App
         [SerializeField] private SceneLoadingService sceneLoadingService;
         [SerializeField] private InputActionsService inputActionsService;
         [SerializeField] private UIManager uiManager;
+        [SerializeField] private AchievementDatabase achievementDatabase;
+
+        // Plataforms.
+        [SerializeField] private SteamService steamService;
 
         private const string BOOTSTRAP_SCENE = "Bootstrap";
 
@@ -56,6 +63,13 @@ namespace CatGame.App
 
             // Garante que todos os scripts de inicialização percorrerão o jogo todo.
             DontDestroyOnLoad(gameObject);
+
+            // A Steam precisa iniciar antes das conquistas, que são sincronizadas com ela ao criar o serviço.
+            steamService.Initialize();
+            ServiceLocator.Register<IAchievementService>(new AchievementService(
+                achievementDatabase, 
+                new SteamAchievementPlatform(steamService.IsInitialized), 
+                new AchievementStorage()));
         }
 
         private void Start()
