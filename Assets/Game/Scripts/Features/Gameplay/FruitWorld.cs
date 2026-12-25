@@ -130,6 +130,7 @@ public class FruitWorld : NetworkBehaviour
         else
         {
             AudioService.PlaySFXClip(fruitMix);
+            EventBus.Publish(new FruitMergedEvent(playerOwner.Value, tier.Value, tier.Value >= catalog.MaxTier));
         }
     }
 

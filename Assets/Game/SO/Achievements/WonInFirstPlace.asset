@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ee3c88e36dbe3241847aafdc6af7591, type: 3}
+  m_Name: WonInFirstPlace
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Core.Data.AchievementData
+  achievementID: Won_In_First_Place
+  achievementNameID: WON_IN_FIRST_PLACE_NAME
+  achievementDescID: WON_IN_FIRST_PLACE_DESC
+  achievementLockedSprite: {fileID: 21300000, guid: 04c60e250130eb54db78030ce1a3e012, type: 3}
+  achievementUnlockedSprite: {fileID: 21300000, guid: 04c60e250130eb54db78030ce1a3e012, type: 3}
+  isHidden: 0
+  targetValue: 0
+  platformIds:
+  - platform: 0
+    externalId: 
+    progressStatId: 

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatGame.Core.Data.AchievementDatabase
   achievements:
   - {fileID: 11400000, guid: 11d19582d7b2778408681cf4abe6dbf0, type: 2}
+  - {fileID: 11400000, guid: 5b74fb17a1a94e649d1eb8e7cd7419db, type: 2}

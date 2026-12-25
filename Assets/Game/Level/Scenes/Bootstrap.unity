@@ -1078,7 +1078,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 517cf7f30d6ffab43bb0e62aca769b86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Achievements.AchievementTracker
-  wonInFirstPlaceAchievement: {fileID: 0}
+  wonInFirstPlaceAchievement: {fileID: 11400000, guid: 5b74fb17a1a94e649d1eb8e7cd7419db, type: 2}
+  cookLastCandyAchievement: {fileID: 11400000, guid: 11d19582d7b2778408681cf4abe6dbf0, type: 2}
 --- !u!1 &1771029403
 GameObject:
   m_ObjectHideFlags: 0
