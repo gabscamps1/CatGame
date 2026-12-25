@@ -115,7 +115,7 @@ public class VictoryCondition  : MonoBehaviour
             }
         }
 
-        // Avisa � todos quem est� vencendo
+        // Avisa a todos quem está vencendo
         foreach (ScoreManager.ScoreEntry scoreEntry in ScoreManager.Instance.ScoreEntrys)
         {
             EventBus.Publish(new LeaderChangedEvent()
@@ -130,9 +130,9 @@ public class VictoryCondition  : MonoBehaviour
     {
         // Quem não perdeu fica na frente, da maior pontuação para a menor.
         List<PlayerInfo> ranking = playerRegistry.Players
-            .Where(player => !GameManager.Instance.PlayerLost.Contains(player.playerId))
-            .OrderByDescending(player => ScoreManager.Instance.GetScore(player.playerId))
-            .ThenBy(player => player.playerId.Id)
+            .Where(player => !GameManager.Instance.PlayerLost.Contains(player.PlayerId))
+            .OrderByDescending(player => ScoreManager.Instance.GetScore(player.PlayerId))
+            .ThenBy(player => player.PlayerId.Id)
             .ToList();
 
         // Quem perdeu vem depois, do último a perder para o primeiro.
@@ -143,7 +143,7 @@ public class VictoryCondition  : MonoBehaviour
         }
 
         PlayerWonEvent.PlayerEntry[] players = ranking
-            .Select(player => new PlayerWonEvent.PlayerEntry(GetPortrait(player.characterId), player.playerId, ScoreManager.Instance.GetScore(player.playerId)))
+            .Select(player => new PlayerWonEvent.PlayerEntry(GetPortrait(player.CharacterId), player.PlayerId, ScoreManager.Instance.GetScore(player.PlayerId)))
             .ToArray();
 
         // Anuncia a ordem final, do primeiro ao último.

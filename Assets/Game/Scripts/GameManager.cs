@@ -142,7 +142,7 @@ public class GameManager : NetworkBehaviour
         int playerLostCount = 0;
         foreach (PlayerInfo playerInfo in playerRegistry.Players)
         {
-            if (playerLost.Contains(playerInfo.playerId))
+            if (playerLost.Contains(playerInfo.PlayerId))
                 playerLostCount++;
         }
 

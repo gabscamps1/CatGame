@@ -1,4 +1,4 @@
-﻿using CatGame.Core.Data;
+using CatGame.Core.Data;
 using CatGame.Core.Enums;
 using CatGame.Core.Interfaces;
 using System;
@@ -19,18 +19,18 @@ namespace CatGame.Services.Register
 
         public bool Register(PlayerInfo info)
         {
-            if (!info.playerId.IsValid) return false;
-            if (playersById.ContainsKey(info.playerId)) return false;
+            if (!info.PlayerId.IsValid) return false;
+            if (playersById.ContainsKey(info.PlayerId)) return false;
 
             // Só humanos têm conexão e índice local próprios.
-            bool isHuman = info.controlType == PlayerControlType.Human;
-            var connectionKey = (info.clientId, info.localIndex);
+            bool isHuman = info.ControlType == PlayerControlType.Human;
+            var connectionKey = (info.ClientId, info.LocalIndex);
             if (isHuman && idsByConnection.ContainsKey(connectionKey)) return false;
 
-            playersById.Add(info.playerId, info);
+            playersById.Add(info.PlayerId, info);
 
             if (isHuman)
-                idsByConnection.Add(connectionKey, info.playerId);
+                idsByConnection.Add(connectionKey, info.PlayerId);
 
             PlayerRegistered?.Invoke(info);
             return true;
@@ -40,8 +40,8 @@ namespace CatGame.Services.Register
         {
             if (!playersById.Remove(playerId, out PlayerInfo info)) return false;
 
-            if (info.controlType == PlayerControlType.Human)
-                idsByConnection.Remove((info.clientId, info.localIndex));
+            if (info.ControlType == PlayerControlType.Human)
+                idsByConnection.Remove((info.ClientId, info.LocalIndex));
 
             actors.Remove(playerId);
 
@@ -58,7 +58,7 @@ namespace CatGame.Services.Register
             
             // Pega todos os players conectados no momento.
             foreach (PlayerInfo info in snapshot) 
-                incoming.Add(info.playerId);
+                incoming.Add(info.PlayerId);
 
             // Cria uma lista com os players que foram desconectados.
             List<PlayerId> toRemove = new();
@@ -75,7 +75,7 @@ namespace CatGame.Services.Register
             // Add os players novos.
             foreach (PlayerInfo info in snapshot)
             {
-                if (!playersById.ContainsKey(info.playerId)) 
+                if (!playersById.ContainsKey(info.PlayerId)) 
                     Register(info);
             }
         }
@@ -100,7 +100,7 @@ namespace CatGame.Services.Register
         public IEnumerable<PlayerInfo> GetPlayersOfClient(ulong clientId)
         {
             foreach (PlayerInfo info in playersById.Values)
-                if (info.controlType == PlayerControlType.Human && info.clientId == clientId) yield return info;
+                if (info.ControlType == PlayerControlType.Human && info.ClientId == clientId) yield return info;
         }
 
         #region Actors

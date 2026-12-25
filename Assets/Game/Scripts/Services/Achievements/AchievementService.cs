@@ -58,7 +58,10 @@ namespace CatGame.Services.Achievements
         public void Unlock(string achievementId)
         {
             if (!TryGetAchievement(achievementId, out AchievementData achievement))
+            {
+                Core.Logger.LogError($"[{nameof(AchievementService)}] Achievement não foi adicionado ao AchievementDatabase");
                 return;
+            }
 
             AchievementSaveEntry entry = GetOrCreateEntry(achievementId);
 

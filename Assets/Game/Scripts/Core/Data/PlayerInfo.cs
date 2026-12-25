@@ -1,4 +1,4 @@
-﻿using CatGame.Core.Enums;
+using CatGame.Core.Enums;
 
 namespace CatGame.Core.Data
 {
@@ -7,21 +7,21 @@ namespace CatGame.Core.Data
     /// </summary>
     public readonly struct PlayerInfo
     {
-        public readonly PlayerId playerId;
-        public readonly ulong clientId; // Jogador: client dono do input. IA: o server.
-        public readonly byte localIndex; // Jogador: índice do jogador dentro do client. IA: sem significado.
-        public readonly PlayerControlType controlType;
-        public readonly ushort characterId; // Personagem escolhido (CharacterCatalog).
+        public readonly PlayerId PlayerId;
+        public readonly ulong ClientId; // Jogador: client dono do input. IA: o server.
+        public readonly byte LocalIndex; // Jogador: índice do jogador dentro do client. IA: sem significado.
+        public readonly PlayerControlType ControlType;
+        public readonly ushort CharacterId; // Personagem escolhido (CharacterCatalog).
 
-        public bool IsAI => controlType == PlayerControlType.AI;
+        public bool IsAI => ControlType == PlayerControlType.AI;
 
         public PlayerInfo(PlayerId playerId, ulong clientId, byte localIndex, PlayerControlType controlType, ushort characterId)
         {
-            this.playerId = playerId;
-            this.clientId = clientId;
-            this.localIndex = localIndex;
-            this.controlType = controlType;
-            this.characterId = characterId;
+            PlayerId = playerId;
+            ClientId = clientId;
+            LocalIndex = localIndex;
+            ControlType = controlType;
+            CharacterId = characterId;
         }
     }
 }

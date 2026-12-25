@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
 using UnityEngine;
@@ -20,7 +20,7 @@ public class PlayerInputHandler : MonoBehaviour, IDisposable
             return false;
         
         // O input é escolhido pelo índice do jogador dentro do client.
-        inputController = inputService.GetInputFromLocalPlayer(playerInfo.localIndex);
+        inputController = inputService.GetInputFromLocalPlayer(playerInfo.LocalIndex);
 
         if (inputController == null)
             return false;

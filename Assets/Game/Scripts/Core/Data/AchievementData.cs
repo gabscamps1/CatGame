@@ -12,9 +12,11 @@ namespace CatGame.Core.Data
         [SerializeField] private string achievementDescID;
         [SerializeField] private Sprite achievementLockedSprite;
         [SerializeField] private Sprite achievementUnlockedSprite;
+
+        [Tooltip("Deixa a conquista secreta quando ativado.")]
         [SerializeField] private bool isHidden;
 
-        // Valor necessário para desbloquear. Zero para conquistas sem progresso.
+        [Tooltip("Valor necessário para desbloquear. Zero para conquistas sem progresso.")]
         [SerializeField, Min(0)] private int targetValue;
 
         [SerializeField] private List<PlatformAchievementId> platformIds = new();

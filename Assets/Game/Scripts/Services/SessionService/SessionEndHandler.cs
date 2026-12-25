@@ -125,8 +125,8 @@ namespace CatGame.Services.Session
             // Caso um client seja desconectado, todos os players desse client perdem automaticamente.
             foreach (PlayerInfo playerInfo in playersInfo)
             {
-                if (!GameManager.Instance.IsPlayerGameOver(playerInfo.playerId))
-                    GameManager.Instance.PlayerGameOver(playerInfo.playerId);
+                if (!GameManager.Instance.IsPlayerGameOver(playerInfo.PlayerId))
+                    GameManager.Instance.PlayerGameOver(playerInfo.PlayerId);
             }
         }
 
