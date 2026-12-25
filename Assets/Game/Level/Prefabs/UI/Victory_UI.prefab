@@ -2010,7 +2010,7 @@ MonoBehaviour:
   stripesImage: {fileID: 2129606468961547075}
   playerUI:
   - root: {fileID: 0}
-    playerImage: {fileID: 2412120155299365060}
+    playerImage: {fileID: 6949429098965014258}
     playerText: {fileID: 7849809554473473830}
   - root: {fileID: 628918037392127609}
     playerImage: {fileID: 2412120155299365060}
