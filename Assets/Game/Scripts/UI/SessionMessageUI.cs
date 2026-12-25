@@ -39,7 +39,7 @@ namespace CatGame.UI
         // Mensagem.
         private ILocalizationService localizationService;
 
-        private void Awake()
+        protected override void Start()
         {
             uiService = ServiceLocator.Get<IUIService>();
             uiNavigationService = ServiceLocator.Get<IUINavigationService>();
@@ -48,11 +48,13 @@ namespace CatGame.UI
             navigationGroup = new NavigationGroup(NavigationMode.Shared);
             navigationGroup.Register(confirmButton, true);
 
-            EventBus.Subscribe<SessionEndedEvent>(SessionEndedEvent);
+            EventBus.Subscribe<SessionEndedEvent>(OnSessionEnded);
             EventBus.Subscribe<SessionNoticeEvent>(OnSessionNotice);
             EventBus.Subscribe<LobbyJoinRejectedEvent>(OnLobbyJoinRejected);
             EventBus.Subscribe<SessionConnectedEvent>(OnSessionConnected);
             confirmButton.OnSubmittedEvent += ConfirmButton_OnSubmittedEvent;
+
+            base.Start();
         }
 
         private void ConfirmButton_OnSubmittedEvent(object sender, ButtonElement.SubmittedEvent e)
@@ -63,7 +65,7 @@ namespace CatGame.UI
 
         protected override void OnDestroy()
         {
-            EventBus.Unsubscribe<SessionEndedEvent>(SessionEndedEvent);
+            EventBus.Unsubscribe<SessionEndedEvent>(OnSessionEnded);
             EventBus.Unsubscribe<SessionNoticeEvent>(OnSessionNotice);
             EventBus.Unsubscribe<LobbyJoinRejectedEvent>(OnLobbyJoinRejected);
             EventBus.Unsubscribe<SessionConnectedEvent>(OnSessionConnected);
@@ -71,8 +73,10 @@ namespace CatGame.UI
             base.OnDestroy();
         }
 
-        // Terminou a sessão por algum motivo.
-        private void SessionEndedEvent(SessionEndedEvent e)
+        /// <summary>
+        /// Mostra o motivo do fim da sessão.
+        /// </summary>
+        private void OnSessionEnded(SessionEndedEvent e)
         {
             ShowMessage(e.Reason, e.WasServer);
         }

@@ -12,23 +12,20 @@ namespace CatGame.Features.Localization
 
         private ILocalizationService localizationService;
 
-        private void Awake()
+        private void Start()
         {
-            localizationService = ServiceLocator.Get<ILocalizationService>();
+            if (text == null)
+                return;
 
-            if (text != null)
-                localizationService.OnLocalizationChanged += LocalizationManager_OnLocalizationChanged;
+            localizationService = ServiceLocator.Get<ILocalizationService>();
+            localizationService.OnLocalizationChanged += LocalizationManager_OnLocalizationChanged;
+            LocalizationManager_OnLocalizationChanged();
         }
 
         private void OnDestroy()
         {
-            localizationService.OnLocalizationChanged -= LocalizationManager_OnLocalizationChanged;
-        }
-
-        private void Start()
-        {
-            if (text != null)
-                LocalizationManager_OnLocalizationChanged();
+            if (localizationService != null)
+                localizationService.OnLocalizationChanged -= LocalizationManager_OnLocalizationChanged;
         }
 
         private void LocalizationManager_OnLocalizationChanged()

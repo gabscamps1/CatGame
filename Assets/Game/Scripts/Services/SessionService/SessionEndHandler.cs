@@ -25,6 +25,7 @@ namespace CatGame.Services.Session
         private bool isSessionActive;
         private bool hasSessionChangedScenes; // A sessão está fora do lobby (carregou um grupo que não é o menu principal).
         private bool isLeavingByChoice; // O jogador desta máquina confirmou a saída.
+        private SessionEndedEvent? pendingSessionEnd; // Espera o menu principal terminar de carregar.
 
         #region Unity
 
@@ -146,6 +147,9 @@ namespace CatGame.Services.Session
 
         private void SceneLoadingService_OnLoadingChanged(object sender, LoadingChangedEvent e)
         {
+            if (!e.IsLoading && e.SceneGroup == Scenes.MainMenu)
+                PublishPendingSessionEnd();
+
             if (!isSessionActive)
                 return;
 
@@ -170,11 +174,31 @@ namespace CatGame.Services.Session
             // Os dispositivos voltam ao padrão do menu (o jogador local 0 com o dispositivo em uso, teclado e mouse).
             ServiceLocator.Get<IInputService>().RestoreMenuDevices();
             
-            // Terminou no lobby: o próprio lobby trata a saída. Fora dele, retorna ao menu principal recarregando a cena.
-            if (isReturningToMenu)
-                sceneLoadingService.LoadAsyncScene(Scenes.MainMenu, true);
-                        
-            EventBus.Publish(new SessionEndedEvent(wasServer, isReturningToMenu, reason, callbackReason));
+            SessionEndedEvent sessionEnded = new(wasServer, isReturningToMenu, reason, callbackReason);
+
+            // Terminou no lobby: o próprio lobby trata a saída.
+            if (!isReturningToMenu)
+            {
+                EventBus.Publish(sessionEnded);
+                return;
+            }
+
+            // Fora do lobby, retorna ao menu principal recarregando a cena. O aviso espera, porque quem mostra a mensagem está no menu.
+            pendingSessionEnd = sessionEnded;
+            sceneLoadingService.LoadAsyncScene(Scenes.MainMenu, true);
+        }
+
+        /// <summary>
+        /// Avisa o fim da sessão que estava esperando o menu principal.
+        /// </summary>
+        private void PublishPendingSessionEnd()
+        {
+            if (!pendingSessionEnd.HasValue)
+                return;
+
+            SessionEndedEvent sessionEnded = pendingSessionEnd.Value;
+            pendingSessionEnd = null;
+            EventBus.Publish(sessionEnded);
         }
 
         /// <summary>
