@@ -98,13 +98,13 @@ namespace CatGame.UI
             
             if (!IsValidIp(ip))
             {
-                EventBus.Publish(new SessionEndedEvent(false, false, "", SessionCallbackReason.IpError));
+                EventBus.Publish(new SessionNoticeEvent(SessionCallbackReason.IpError));
                 return;
             }
 
             if (!IsValidPort(port))
             {
-                EventBus.Publish(new SessionEndedEvent(false, false, "", SessionCallbackReason.PortError));
+                EventBus.Publish(new SessionNoticeEvent(SessionCallbackReason.PortError));
                 return;
             }
 

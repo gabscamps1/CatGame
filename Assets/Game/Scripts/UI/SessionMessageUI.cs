@@ -49,6 +49,7 @@ namespace CatGame.UI
             navigationGroup.Register(confirmButton, true);
 
             EventBus.Subscribe<SessionEndedEvent>(SessionEndedEvent);
+            EventBus.Subscribe<SessionNoticeEvent>(OnSessionNotice);
             EventBus.Subscribe<LobbyJoinRejectedEvent>(OnLobbyJoinRejected);
             EventBus.Subscribe<SessionConnectedEvent>(OnSessionConnected);
             confirmButton.OnSubmittedEvent += ConfirmButton_OnSubmittedEvent;
@@ -63,6 +64,7 @@ namespace CatGame.UI
         protected override void OnDestroy()
         {
             EventBus.Unsubscribe<SessionEndedEvent>(SessionEndedEvent);
+            EventBus.Unsubscribe<SessionNoticeEvent>(OnSessionNotice);
             EventBus.Unsubscribe<LobbyJoinRejectedEvent>(OnLobbyJoinRejected);
             EventBus.Unsubscribe<SessionConnectedEvent>(OnSessionConnected);
             confirmButton.OnSubmittedEvent -= ConfirmButton_OnSubmittedEvent;
@@ -73,6 +75,14 @@ namespace CatGame.UI
         private void SessionEndedEvent(SessionEndedEvent e)
         {
             ShowMessage(e.Reason, e.WasServer);
+        }
+
+        /// <summary>
+        /// Mostra o andamento ou o erro de uma tentativa de conexão.
+        /// </summary>
+        private void OnSessionNotice(SessionNoticeEvent e)
+        {
+            ShowMessage(e.Reason, false);
         }
 
         // Um jogador local tentou entrar no lobby e foi recusado. A sessão continua.
@@ -127,6 +137,11 @@ namespace CatGame.UI
                 case SessionCallbackReason.MatchStarted:
                     MessageWithConfirm();
                     sessionMessage.text = localizationService.GetTextByID(matchStartedMessageID);
+                    break;
+
+                // O jogador escolheu sair e nenhum aviso aparece.
+                case SessionCallbackReason.LeftByChoice:
+                    openPopup = false;
                     break;
 
                 default:

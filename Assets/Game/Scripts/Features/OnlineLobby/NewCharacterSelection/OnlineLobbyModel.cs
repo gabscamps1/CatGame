@@ -1,5 +1,6 @@
 ﻿using CatGame.Core;
 using CatGame.Core.Enums;
+using CatGame.Core.Events;
 using CatGame.Core.Interfaces;
 using CatGame.Features.OnlineLobby;
 using System;
@@ -585,6 +586,7 @@ namespace CatGame.Features.CharacterSelection
         /// </summary>
         private void CloseLobby()
         {
+            EventBus.Publish(new SessionLeavingEvent());
             NetworkManager.Singleton.Shutdown(true);
         }
 

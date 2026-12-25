@@ -1,5 +1,6 @@
 using CatGame.Core;
 using CatGame.Core.Enums;
+using CatGame.Core.Events;
 using CatGame.Core.Interfaces;
 using Unity.Netcode;
 using UnityEngine;
@@ -48,7 +49,10 @@ namespace CatGame.UI
             uiService.Pop();
 
             if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+            {
+                EventBus.Publish(new SessionLeavingEvent());
                 NetworkManager.Singleton.Shutdown();
+            }
         }
 
         private void LeaveMatchPopUp_OnCancelled()

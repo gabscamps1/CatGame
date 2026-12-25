@@ -24,6 +24,7 @@ namespace CatGame.Services.Session
 
         private bool isSessionActive;
         private bool hasSessionChangedScenes; // A sessão está fora do lobby (carregou um grupo que não é o menu principal).
+        private bool isLeavingByChoice; // O jogador desta máquina confirmou a saída.
 
         #region Unity
 
@@ -46,12 +47,16 @@ namespace CatGame.Services.Session
             networkManager.OnClientStopped += NetworkManager_OnClientStopped;
             networkManager.OnClientDisconnectCallback += NetworkManager_OnClientDisconnectCallback;
             networkManager.OnClientConnectedCallback += NetworkManager_OnClientConnectedCallback;
+
+            EventBus.Subscribe<SessionLeavingEvent>(OnSessionLeaving);
         }
 
         
 
         private void OnDestroy()
         {
+            EventBus.Unsubscribe<SessionLeavingEvent>(OnSessionLeaving);
+
             if (sceneLoadingService != null)
                 sceneLoadingService.OnLoadingChanged -= SceneLoadingService_OnLoadingChanged;
 
@@ -75,7 +80,7 @@ namespace CatGame.Services.Session
             OnSessionStarted();
 
             if (networkManager.IsClient && !networkManager.IsHost)
-                EventBus.Publish(new SessionEndedEvent(false, false, "", SessionCallbackReason.TryingConnnecting));
+                EventBus.Publish(new SessionNoticeEvent(SessionCallbackReason.TryingConnnecting));
         }
 
         private void NetworkManager_OnClientConnectedCallback(ulong clientId)
@@ -100,6 +105,15 @@ namespace CatGame.Services.Session
             
             isSessionActive = true;
             hasSessionChangedScenes = false;
+            isLeavingByChoice = false;
+        }
+
+        /// <summary>
+        /// Guarda que a saída foi escolha do jogador, porque o Netcode encerra do mesmo jeito quando a conexão cai.
+        /// </summary>
+        private void OnSessionLeaving(SessionLeavingEvent e)
+        {
+            isLeavingByChoice = true;
         }
 
         private void NetworkManager_OnClientStopped(bool wasHost)
@@ -150,6 +164,7 @@ namespace CatGame.Services.Session
             isSessionActive = false;
 
             string reason = networkManager.DisconnectReason;
+            SessionCallbackReason callbackReason = isLeavingByChoice ? SessionCallbackReason.LeftByChoice : ParseReason(reason);
             bool isReturningToMenu = hasSessionChangedScenes;
 
             // Os dispositivos voltam ao padrão do menu (o jogador local 0 com o dispositivo em uso, teclado e mouse).
@@ -159,7 +174,7 @@ namespace CatGame.Services.Session
             if (isReturningToMenu)
                 sceneLoadingService.LoadAsyncScene(Scenes.MainMenu, true);
                         
-            EventBus.Publish(new SessionEndedEvent(wasServer, isReturningToMenu, reason, ParseReason(reason)));
+            EventBus.Publish(new SessionEndedEvent(wasServer, isReturningToMenu, reason, callbackReason));
         }
 
         /// <summary>

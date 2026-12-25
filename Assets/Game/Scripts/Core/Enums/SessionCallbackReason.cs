@@ -11,5 +11,6 @@
         IpError,
         PortError,
         MatchStarted,
+        LeftByChoice, // O jogador decidiu sair, então não é um erro.
     }
 }
