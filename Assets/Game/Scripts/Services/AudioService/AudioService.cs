@@ -165,6 +165,12 @@ namespace CatGame.Services.AudioManagement
         }
 
         /// <inheritdoc/>
+        public void PlaySFXClip(AudioData data, float volumeScale, float pitchScale)
+        {
+            PlayClip(data, null, false, sfxMixerGroup, volumeScale, pitchScale);
+        }
+
+        /// <inheritdoc/>
         public void PlayVoiceClip(AudioData data, bool loop = false)
         {
             PlayVoiceClip(data, null, loop);
@@ -179,7 +185,7 @@ namespace CatGame.Services.AudioManagement
         /// <summary>
         /// Toca o áudio em um AudioSource da pool e devolve ele quando o clipe termina.
         /// </summary>
-        private void PlayClip(AudioData data, Vector3? position, bool loop, AudioMixerGroup mixerGroup)
+        private void PlayClip(AudioData data, Vector3? position, bool loop, AudioMixerGroup mixerGroup, float volumeScale = 1f, float pitchScale = 1f)
         {
             if (!IsValid(data))
                 return;
@@ -188,8 +194,8 @@ namespace CatGame.Services.AudioManagement
 
             audioSource.outputAudioMixerGroup = mixerGroup;
             audioSource.clip = data.Clip;
-            audioSource.volume = data.Volume;
-            audioSource.pitch = Random.Range(data.PitchMin, data.PitchMax);
+            audioSource.volume = data.Volume * volumeScale;
+            audioSource.pitch = Random.Range(data.PitchMin, data.PitchMax) * pitchScale;
             audioSource.spatialBlend = position.HasValue ? 1f : 0f;
             audioSource.minDistance = data.MinDistance;
             audioSource.maxDistance = data.MaxDistance;

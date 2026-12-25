@@ -1,5 +1,6 @@
 ﻿using CatGame.Capabilities.Health;
 using CatGame.Core.Data;
+using CatGame.Features.Gameplay;
 using System;
 
 namespace CatGame.Core.Interfaces
@@ -18,6 +19,7 @@ namespace CatGame.Core.Interfaces
 
         public IDamageable Damageable { get; }
         public PlayerFruitHand Hand { get; }
+        public PlayerDanger Danger { get; }
 
         /// <summary>
         /// Disparado quando o PlayerId é aplicado ou alterado.

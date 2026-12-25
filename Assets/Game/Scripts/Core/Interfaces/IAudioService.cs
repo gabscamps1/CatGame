@@ -16,6 +16,11 @@ namespace CatGame.Core.Interfaces
         public void PlaySFXClip(AudioData data, Vector3? position, bool loop = false);
 
         /// <summary>
+        /// Toca um efeito sonoro em 2D, multiplicando o volume e o pitch configurados nele.
+        /// </summary>
+        public void PlaySFXClip(AudioData data, float volumeScale, float pitchScale);
+
+        /// <summary>
         /// Toca uma voz em 2D.
         /// </summary>
         public void PlayVoiceClip(AudioData data, bool loop = false);

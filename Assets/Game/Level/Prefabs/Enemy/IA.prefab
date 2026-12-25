@@ -1125,6 +1125,7 @@ GameObject:
   - component: {fileID: 1701328583533344647}
   - component: {fileID: 6993661332976521733}
   - component: {fileID: 2345620544802535961}
+  - component: {fileID: 98567837515371672}
   m_Layer: 0
   m_Name: IA
   m_TagString: Untagged
@@ -1300,6 +1301,19 @@ MonoBehaviour:
   arenaMaxX: 15
   maxDriftX: 1.5
   dropCooldown: 0.15
+--- !u!114 &98567837515371672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8452811411989202556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52fdee48915689112c1c8cbdf0d61346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Gameplay.PlayerDanger
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &8575349968225663106
 GameObject:
   m_ObjectHideFlags: 0

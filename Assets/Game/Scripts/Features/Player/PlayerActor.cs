@@ -3,6 +3,7 @@ using CatGame.Capabilities.Movement;
 using CatGame.Core;
 using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
+using CatGame.Features.Gameplay;
 using System;
 using Unity.Netcode;
 using UnityEngine;
@@ -19,6 +20,7 @@ public class PlayerActor : NetworkBehaviour, IPlayerActor
     private CharacterMovement characterMovement;
     private HealthController healthController;
     private PlayerFruitHand playerFruitHand;
+    private PlayerDanger playerDanger;
     private IPlayerRegistry playerRegistry;
 
     private readonly NetworkVariable<PlayerId> playerId = new();
@@ -31,12 +33,14 @@ public class PlayerActor : NetworkBehaviour, IPlayerActor
     public PlayerId PlayerId => isReady ? playerId.Value : previewPlayerId;
     public IDamageable Damageable => healthController;
     public PlayerFruitHand Hand => playerFruitHand;
+    public PlayerDanger Danger => playerDanger;
 
     private void Awake()
     {
         characterMovement = GetComponent<CharacterMovement>();
         healthController = GetComponent<HealthController>();
         playerFruitHand = GetComponent<PlayerFruitHand>();
+        playerDanger = GetComponent<PlayerDanger>();
 
         playerRegistry = ServiceLocator.Get<IPlayerRegistry>();
 

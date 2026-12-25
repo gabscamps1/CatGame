@@ -1,11 +1,12 @@
-﻿using CatGame.Capabilities.Health;
-using CatGame.Capabilities.Movement;
+using Unity.Netcode;
+using System.Collections.Generic;
+using UnityEngine;
 using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
+using CatGame.Capabilities.Health;
+using CatGame.Capabilities.Movement;
 using CatGame.Features.AI.Planning;
-using System.Collections.Generic;
-using Unity.Netcode;
-using UnityEngine;
+using CatGame.Features.Gameplay;
 
 namespace CatGame.Features.AI
 {
