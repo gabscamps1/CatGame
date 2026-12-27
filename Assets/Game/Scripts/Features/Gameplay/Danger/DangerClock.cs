@@ -60,12 +60,13 @@ namespace CatGame.Features.Gameplay
         }
 
         /// <summary>
-        /// Busca os serviços usados pelo relógio.
+        /// Busca os serviços usados pelo relógio e prepara o visual durante o carregamento.
         /// </summary>
         private void Start()
         {
             playerRegistry = ServiceLocator.Get<IPlayerRegistry>();
             audioService = ServiceLocator.Get<IAudioService>();
+            view.Prewarm();
         }
 
         /// <summary>

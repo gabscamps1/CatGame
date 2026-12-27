@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3828093277
+  GlobalObjectIdHash: 889608617
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -138,8 +138,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkTransformExpanded: 0
   AutoOwnerAuthorityTickOffset: 1
-  PositionInterpolationType: 0
-  RotationInterpolationType: 0
+  PositionInterpolationType: 1
+  RotationInterpolationType: 1
   ScaleInterpolationType: 0
   PositionLerpSmoothing: 1
   PositionMaxInterpolationTime: 0.1
@@ -189,6 +189,7 @@ MonoBehaviour:
   maxAirTime: 5
   fruitThrow: {fileID: 11400000, guid: b2567799a28a27844aac7a1ea5ed4946, type: 2}
   fruitMix: {fileID: 11400000, guid: 057154e478700f445b0d722813f4367c, type: 2}
+  fruitMixParticle: {fileID: 0}
 --- !u!114 &8408155229049753521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,7 +261,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0

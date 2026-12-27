@@ -32,6 +32,7 @@ namespace CatGame.App
         [SerializeField] private SteamService steamService;
 
         private const string BOOTSTRAP_SCENE = "Bootstrap";
+        private const int maxSimultaneousTweens = 32;
 
 #if UNITY_EDITOR
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -61,15 +62,18 @@ namespace CatGame.App
             ServiceLocator.Register<ISaveSettingsService>(new SaveSettingsService());
             ServiceLocator.Register<ILocalizationService>(new LocalizationService());
 
-            // Garante que todos os scripts de inicialização percorrerão o jogo todo.
-            DontDestroyOnLoad(gameObject);
-
             // A Steam precisa iniciar antes das conquistas, que são sincronizadas com ela ao criar o serviço.
             steamService.Initialize();
             ServiceLocator.Register<IAchievementService>(new AchievementService(
-                achievementDatabase, 
-                new SteamAchievementPlatform(steamService.IsInitialized), 
+                achievementDatabase,
+                new SteamAchievementPlatform(steamService.IsInitialized),
                 new AchievementStorage()));
+         
+            // Prepara o LeanTween uma única vez para não travar durante o primeiro uso.
+            LeanTween.init(maxSimultaneousTweens);
+
+            // Garante que todos os scripts de inicialização percorrerão o jogo todo.
+            DontDestroyOnLoad(gameObject);
         }
 
         private void Start()

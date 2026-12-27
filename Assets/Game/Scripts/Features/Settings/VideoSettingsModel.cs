@@ -19,11 +19,12 @@ namespace CatGame.Features.Settings
         public FullScreenMode CurrentWindowMode { get; private set; }
         public int CurrentWindowModeIndex { get; private set; }
 
+        public event Action OnWindowModeSynced;
+
         // VSync.
+        private const int maxFrameRateWithoutVSync = 240;
         public bool IsVSyncOn { get; private set; }
         public int VSyncValue { get; private set; }
-
-        public event Action OnWindowModeSynced;
 
         // Mesma ordem das opções do dropdown de modo de janela. O Exclusive FullScreen só existe no Windows.
         private static readonly FullScreenMode[] windowModes =
@@ -168,12 +169,16 @@ namespace CatGame.Features.Settings
 
         #region VSync
 
+        /// <summary>
+        /// Liga ou desliga o VSync. Sem ele, o FPS fica limitado para não forçar o computador à toa.
+        /// </summary>
         public void SetVSync(bool enabled)
         {
             int vsyncValue = enabled ? 1 : 0;
             IsVSyncOn = enabled;
             VSyncValue = vsyncValue;
             QualitySettings.vSyncCount = vsyncValue;
+            Application.targetFrameRate = enabled ? -1 : maxFrameRateWithoutVSync;
         }
 
         #endregion

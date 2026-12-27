@@ -60,6 +60,22 @@ namespace CatGame.Features.Gameplay
         #region Visibility
 
         /// <summary>
+        /// Monta o relógio inteiro e o quebrado sem mostrar nada, para a primeira aparição não travar a partida.
+        /// </summary>
+        public void Prewarm()
+        {
+            Show(false);
+            SetProgress(0f);
+            SetBeat(0, 0f, 0f);
+            Canvas.ForceUpdateCanvases();
+
+            Break();
+            Canvas.ForceUpdateCanvases();
+
+            HideImmediate();
+        }
+
+        /// <summary>
         /// Mostra o relógio no lado do pote em que a fruta passou da linha.
         /// </summary>
         public void Show(bool isRightSide)

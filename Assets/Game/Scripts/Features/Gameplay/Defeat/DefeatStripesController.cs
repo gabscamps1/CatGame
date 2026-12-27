@@ -1,7 +1,9 @@
 using CatGame.Core.Events;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
+[DefaultExecutionOrder(10)] // O texto precisa ser traduzido antes de ser preparado.
 public class DefeatStripesController : MonoBehaviour
 {
     [Header("Settings")]
@@ -13,6 +15,15 @@ public class DefeatStripesController : MonoBehaviour
     private void Awake()
     {
         EventBus.Subscribe<PlayerDefeatedEvent>(OnPlayerDefeated);
+    }
+
+    /// <summary>
+    /// Monta o texto de derrota durante o carregamento da cena para não travar na primeira derrota.
+    /// </summary>
+    private void Start()
+    {
+        if (defeatTextObject.TryGetComponent(out TMP_Text defeatText))
+            defeatText.ForceMeshUpdate();
 
         defeatTextObject.SetActive(false);
     }

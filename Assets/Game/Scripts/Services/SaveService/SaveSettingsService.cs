@@ -14,7 +14,7 @@ namespace CatGame.Services.Settings
         {
             // Video.
             WindowMode = (int)FullScreenMode.ExclusiveFullScreen,
-            Vsync = 0,
+            Vsync = 1,
 
             // Geral.
             Language = Application.systemLanguage.ToString(),

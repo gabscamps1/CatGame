@@ -1,10 +1,14 @@
 using CatGame.Core.Enums;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 public class ConnectionManager : MonoBehaviour
 {
     public static ConnectionManager Instance;
+
+    [Tooltip("Quantos envios o client guarda antes de mostrar o movimento. Mais folga evita travadas, mas atrasa a imagem.")]
+    [SerializeField, Min(0)] private int interpolationBufferTicks = 1;
 
     private bool isMatchStarted = false;
     private bool isFullLobby = false;
@@ -26,6 +30,7 @@ public class ConnectionManager : MonoBehaviour
     private void Start()
     {
         NetworkManager.Singleton.ConnectionApprovalCallback += ApprovalCheck;
+        NetworkTransform.InterpolationBufferTickOffset = interpolationBufferTicks;
     }
 
     private void OnDestroy()

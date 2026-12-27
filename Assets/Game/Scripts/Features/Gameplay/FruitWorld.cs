@@ -105,6 +105,7 @@ public class FruitWorld : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        ResetState();
         if (!active.Contains(this)) active.Add(this);
 
         FruitCatalog.TierData data = catalog.Get(tier.Value);
@@ -118,7 +119,7 @@ public class FruitWorld : NetworkBehaviour
         }
 
         fruitCollider.enabled = IsServer; // Colisão só é ativada no server
-        spawnTime = Time.time;
+        body.simulated = IsServer; // No client, quem move a fruta é só o NetworkTransform
 
         // Avisa ao player dono dessa fruta, que esta fruta já existe aqui.
         if (IsDroppedByHand)
@@ -172,6 +173,18 @@ public class FruitWorld : NetworkBehaviour
         if (NetworkObjectId > other.NetworkObjectId) return; // Só o de menor id faz o merge.
 
         FruitMerge(other);
+    }
+
+    /// <summary>
+    /// Limpa o que ficou do uso anterior, porque a fruta é reaproveitada pela pool.
+    /// </summary>
+    private void ResetState()
+    {
+        hasLanded = false;
+        isMerging = false;
+        spawnTime = Time.time;
+        body.linearVelocity = Vector2.zero;
+        body.angularVelocity = 0f;
     }
 
     private void FruitMerge(FruitWorld other)
