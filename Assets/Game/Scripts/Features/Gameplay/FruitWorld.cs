@@ -130,8 +130,11 @@ public class FruitWorld : NetworkBehaviour
         }
         else
         {
-            AudioService.PlaySFXClip(fruitMix);
             EventBus.Publish(new FruitMergedEvent(playerOwner.Value, tier.Value, tier.Value >= catalog.MaxTier));
+
+            // No client, a fruta aparece quando as duas do merge se encostam na tela.
+            if (IsServer || !FruitSpawner.Instance.ClientDelayMerge(this))
+                ShowMerged();
         }
     }
 
@@ -176,6 +179,31 @@ public class FruitWorld : NetworkBehaviour
     }
 
     /// <summary>
+    /// Esconde a fruta até o momento do merge na tela do client.
+    /// </summary>
+    public void Hide()
+    {
+        spriteRenderer.enabled = false;
+    }
+
+    /// <summary>
+    /// Mostra a fruta criada pelo merge e toca o som.
+    /// </summary>
+    public void ShowMerged()
+    {
+        spriteRenderer.enabled = true;
+        AudioService.PlaySFXClip(fruitMix);
+    }
+
+    /// <summary>
+    /// Confere se esta fruta pode ter originado a fruta do merge. Também vale depois que ela saiu da rede.
+    /// </summary>
+    public bool CanBeSourceOf(FruitWorld merged)
+    {
+        return tier.Value + 1 == merged.tier.Value && playerOwner.Value.Equals(merged.playerOwner.Value);
+    }
+
+    /// <summary>
     /// Limpa o que ficou do uso anterior, porque a fruta é reaproveitada pela pool.
     /// </summary>
     private void ResetState()
@@ -183,6 +211,7 @@ public class FruitWorld : NetworkBehaviour
         hasLanded = false;
         isMerging = false;
         spawnTime = Time.time;
+        spriteRenderer.enabled = true;
         body.linearVelocity = Vector2.zero;
         body.angularVelocity = 0f;
     }

@@ -10,6 +10,9 @@ public class FruitSpawner : MonoBehaviour
     [SerializeField] private FruitWorld prefab;
     [SerializeField, Min(0)] private int initialPoolSize = 60; // Frutas criadas no carregamento da partida.
 
+    [Tooltip("Tempo, em segundos, que o client espera para mostrar o merge. Deve ser próximo do atraso visual das frutas.")]
+    [SerializeField, Range(0f, 0.3f)] private float clientMergeDelay = 0.1f;
+
     private FruitPool pool;
     private NetworkManager networkManager;
 
@@ -26,6 +29,11 @@ public class FruitSpawner : MonoBehaviour
         }
 
         CreatePool();
+    }
+
+    private void Update()
+    {
+        pool?.UpdateMerges();
     }
 
     private void OnDestroy()
@@ -49,6 +57,14 @@ public class FruitSpawner : MonoBehaviour
     }
 
     /// <summary>
+    /// Espera as frutas do merge se encostarem na tela do client antes de mostrar a nova. Retorna false quando não há o que esperar.
+    /// </summary>
+    public bool ClientDelayMerge(FruitWorld merged)
+    {
+        return pool != null && pool.DelayMerge(merged);
+    }
+
+    /// <summary>
     /// Raio em mundo de uma fruta de um tier.
     /// </summary>
     public float GetWorldRadius(byte tier)
@@ -66,7 +82,7 @@ public class FruitSpawner : MonoBehaviour
         if (networkManager == null)
             return;
 
-        pool = new FruitPool(prefab, initialPoolSize, gameObject);
+        pool = new FruitPool(prefab, initialPoolSize, gameObject, networkManager, clientMergeDelay);
 
         if (!networkManager.PrefabHandler.AddHandler(prefab.gameObject, pool))
             CatGame.Core.Logger.LogError("[FruitSpawner] O prefab da fruta já tem uma pool registrada.");
