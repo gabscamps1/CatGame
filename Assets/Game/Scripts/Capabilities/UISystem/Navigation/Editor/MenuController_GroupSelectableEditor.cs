@@ -1,62 +1,94 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace CatGame.Capabilities.UISystem
+namespace CatGame.Capabilities.UISystem.EditorTools
 {
+    /// <summary>
+    /// Mostra a ação só para botões e o destino só para as ações que precisam dele.
+    /// </summary>
     [CustomPropertyDrawer(typeof(GroupSelectable))]
     public class MenuController_GroupSelectableEditor : PropertyDrawer
     {
+        private const float spacing = 2f;
+
+        private static float LineHeight => EditorGUIUtility.singleLineHeight + spacing;
+
+        #region Drawer
+
+        /// <inheritdoc/>
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
+        {
+            if (!property.isExpanded)
+                return LineHeight;
+
+            int lines = 2;
+
+            if (IsButton(property))
+                lines += GetTargetProperty(property) != null ? 2 : 1;
+
+            return lines * LineHeight;
+        }
+
+        /// <inheritdoc/>
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             EditorGUI.BeginProperty(position, label, property);
 
-            Rect fieldRect = new(position.x, position.y + EditorGUIUtility.singleLineHeight - 20, position.width, EditorGUIUtility.singleLineHeight);
+            Rect line = new(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight);
+            property.isExpanded = EditorGUI.Foldout(line, property.isExpanded, label, true);
 
-            // Opção de expandir para o GroupSelectable.
-            property.isExpanded = EditorGUI.Foldout(fieldRect, property.isExpanded, label, true);
-
-            // Caso esteja expandido.
             if (property.isExpanded)
             {
-                // Deixa uma margem nos elementos em relação ao label.
                 EditorGUI.indentLevel++;
 
-                // Pega cada elemento do GroupSelectable.
-                var elementsProp = property.FindPropertyRelative("element");
-                var callFunctionProp = property.FindPropertyRelative("function");
-                var numberOfMenuProp = property.FindPropertyRelative("numberOfMenu");
-                var menuControllerToLoad = property.FindPropertyRelative("newMenuController");
+                line.y += LineHeight;
+                EditorGUI.PropertyField(line, property.FindPropertyRelative("element"));
 
-                // Deixa visivel o elemento.
-                EditorGUILayout.PropertyField(elementsProp);
-
-                // Torna visivel as funções que serão chamadas, caso o elemento seja um botão.
-                if (elementsProp.objectReferenceValue != null && elementsProp.objectReferenceValue is ButtonElement)
-                    EditorGUILayout.PropertyField(callFunctionProp);
-                else
-                    callFunctionProp.enumValueIndex = 0;
-
-                switch ((GroupSelectable.CallFunction)callFunctionProp.enumValueIndex)
+                if (IsButton(property))
                 {
-                    // Torna visivel a váriavel int, caso a função precisa de um index específico.
-                    case GroupSelectable.CallFunction.ChangeMenu:
-                        EditorGUILayout.PropertyField(numberOfMenuProp);
-                        break;
+                    line.y += LineHeight;
+                    EditorGUI.PropertyField(line, property.FindPropertyRelative("function"));
 
-                    // Torna visivel a váriavel MenuController, caso a função precisa de um MenuController específico.
-                    case GroupSelectable.CallFunction.ChangeMenuController:
-                        EditorGUILayout.PropertyField(menuControllerToLoad);
-                        break;
+                    SerializedProperty targetProperty = GetTargetProperty(property);
 
-                    default:
-                        break;
-                }             
+                    if (targetProperty != null)
+                    {
+                        line.y += LineHeight;
+                        EditorGUI.PropertyField(line, targetProperty);
+                    }
+                }
 
-                // Finaliza a margem no último elemento do GroupSelectable.
                 EditorGUI.indentLevel--;
             }
 
             EditorGUI.EndProperty();
         }
+
+        #endregion
+
+        #region Helpers
+
+        /// <summary>
+        /// Retorna se o elemento configurado é um botão.
+        /// </summary>
+        private static bool IsButton(SerializedProperty property)
+        {
+            return property.FindPropertyRelative("element").objectReferenceValue is ButtonElement;
+        }
+
+        /// <summary>
+        /// Retorna o campo de destino da ação, ou null se ela não usar nenhum.
+        /// </summary>
+        private static SerializedProperty GetTargetProperty(SerializedProperty property)
+        {
+            return (GroupSelectable.CallFunction)property.FindPropertyRelative("function").enumValueIndex switch
+            {
+                GroupSelectable.CallFunction.ChangeMenu => property.FindPropertyRelative("numberOfMenu"),
+                GroupSelectable.CallFunction.ChangeMenuController => property.FindPropertyRelative("newMenuController"),
+                _ => null
+            };
+        }
+
+        #endregion
     }
 }
