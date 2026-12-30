@@ -39,6 +39,7 @@ public class GameManager : NetworkBehaviour
 
 
     private IPlayerRegistry playerRegistry;
+    private IMatchSettingsService matchSettingsService;
 
     private void Awake()
     {
@@ -57,6 +58,7 @@ public class GameManager : NetworkBehaviour
     private void Start()
     {
         playerRegistry = ServiceLocator.Get<IPlayerRegistry>();
+        matchSettingsService = ServiceLocator.Get<IMatchSettingsService>();
     }
 
     private void OnEnable()
@@ -148,6 +150,22 @@ public class GameManager : NetworkBehaviour
 
         if (playerRegistry.Players.Count > 0 && playerLostCount >= playerRegistry.Players.Count - 1)    
             EndMatch();
+        else if (matchSettingsService.Current.GameOverWithBots && !HasHumanPlaying())
+            EndMatch();
+    }
+
+    /// <summary>
+    /// Confere se algum jogador humano ainda não perdeu.
+    /// </summary>
+    private bool HasHumanPlaying()
+    {
+        foreach (PlayerInfo playerInfo in playerRegistry.Players)
+        {
+            if (!playerInfo.IsAI && !playerLost.Contains(playerInfo.PlayerId))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -212,11 +230,6 @@ public class GameManager : NetworkBehaviour
 
     #endregion
 
-
-
-
-
-    
 
     public void ShowScore(Vector3 position, int score)
     {

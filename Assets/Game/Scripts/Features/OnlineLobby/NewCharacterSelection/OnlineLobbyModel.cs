@@ -43,6 +43,7 @@ namespace CatGame.Features.CharacterSelection
         private int maxPlayers;
 
         private IUIService uiService;
+        private IMatchSettingsService matchSettingsService;
         private CloseQuitLobbyPopUp popUp;
 
         public void Init(int maxPlayers)
@@ -56,6 +57,7 @@ namespace CatGame.Features.CharacterSelection
         {
             uiService = ServiceLocator.Get<IUIService>();
             uiService.OnCurrentUIChanged += UiService_OnCurrentUIChanged;
+            matchSettingsService = ServiceLocator.Get<IMatchSettingsService>();
 
             Changed += OnlineLobbyModel_Changed;
         }
@@ -74,7 +76,13 @@ namespace CatGame.Features.CharacterSelection
             if (IsServer)
             {
                 if (!TryRestoreSlotsFromMatch())
+                {
                     CreateEmptySlots();
+
+                    // Só uma sessão nova volta ao padrão. Na volta da partida, o host mantém as configurações.
+                    matchSettingsService.SetMaxNumberOfBots(slots.Count);
+                    matchSettingsService.ResetToDefault();
+                }
 
                 phase.Value = LobbyPhase.Selecting;
                 lastCommandTime.Clear();
@@ -183,11 +191,6 @@ namespace CatGame.Features.CharacterSelection
             }
         }
 
-        private bool IsFullLobby()
-        {
-            return slots.Count > 0 && LobbyRules.IsFull(Snapshot());
-        }
-
         private int FindSlot(ulong clientId, byte localId)
         {
             return LobbyRules.FindSlot(Snapshot(), clientId, localId);
@@ -214,10 +217,17 @@ namespace CatGame.Features.CharacterSelection
 
         private bool IsUnlocked(ulong clientId, ushort characterId) => true;
 
+        /// <summary>
+        /// Atualiza o que depende das vagas livres: a entrada de novos clients e o limite de bots.
+        /// </summary>
         private void OnlineLobbyModel_Changed()
         {
-            if (IsServer)
-                ConnectionManager.Instance.FullLobby(IsFullLobby());
+            if (!IsServer)
+                return;
+
+            int freeSlots = LobbyRules.CountFreeSlots(Snapshot());
+            ConnectionManager.Instance.FullLobby(slots.Count > 0 && freeSlots == 0);
+            matchSettingsService.SetMaxNumberOfBots(freeSlots);
         }
 
         #endregion
@@ -431,11 +441,11 @@ namespace CatGame.Features.CharacterSelection
 
             // As IAs ocupam as vagas livres só na hora de iniciar.
             List<LobbySlot> participants = Snapshot();
-            int freeSlots = LobbyRules.CountFreeSlots(participants);
-            int addedAIs = LobbyRules.FillWithAI(participants, catalog, NetworkManager.ServerClientId);
+            int numberOfBots = matchSettingsService.Current.NumberOfBots;
+            int addedAIs = LobbyRules.FillWithAI(participants, catalog, NetworkManager.ServerClientId, numberOfBots);
 
-            if (addedAIs < freeSlots)
-                Core.Logger.LogWarning($"Só {addedAIs} de {freeSlots} IA(s) foram adicionadas: faltam personagens livres com {nameof(CharacterCatalog.Entry.AIPrefab)} no {nameof(CharacterCatalog)}.");
+            if (addedAIs < numberOfBots)
+                Core.Logger.LogWarning($"Só {addedAIs} de {numberOfBots} IA(s) foram adicionadas: faltam personagens livres com {nameof(CharacterCatalog.Entry.AIPrefab)} no {nameof(CharacterCatalog)}.");
 
             MatchSetup.Instance.Capture(participants);
             phase.Value = LobbyPhase.Starting;

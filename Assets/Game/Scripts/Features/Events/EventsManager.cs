@@ -1,3 +1,5 @@
+using CatGame.Core;
+using CatGame.Core.Interfaces;
 using System;
 using System.Collections;
 using Unity.Netcode;
@@ -150,6 +152,9 @@ namespace CatGame.Features.Events
         private void StartEvents()
         {
             if (eventsLoop != null) // Os eventos já foram iniciados.
+                return;
+
+            if (!ServiceLocator.Get<IMatchSettingsService>().Current.HasEvents)
                 return;
 
             if (eventsEntry == null || eventsEntry.Length == 0)

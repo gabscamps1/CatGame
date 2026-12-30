@@ -140,12 +140,42 @@ namespace CatGame.Capabilities.UISystem
             audioService?.PlaySFXClip(onValueChangedSound, false);
         }
 
+        /// <summary>
+        /// Muda o valor sem disparar o OnValueChanged, que é só para mudanças feitas pelo jogador.
+        /// </summary>
         public void SetValue(float amount)
         {
             value = amount;
             value = Mathf.Clamp(value, minValue, maxValue);
-            OnValueChanged?.Invoke(this, new ValueChangedEvent(value));
             UpdateUI();
+        }
+
+        /// <summary>
+        /// Muda o valor mínimo e ajusta o valor atual sem disparar o OnValueChanged.
+        /// </summary>
+        public void SetMinValue(float amount)
+        {
+            minValue = amount;
+
+            if (value < minValue)
+            {
+                value = minValue;
+                UpdateUI();
+            }         
+        }
+
+        /// <summary>
+        /// Muda o valor máximo e ajusta o valor atual sem disparar o OnValueChanged.
+        /// </summary>
+        public void SetMaxValue(float amount)
+        {
+            maxValue = amount;
+
+            if (value > maxValue)
+            {
+                value = maxValue;
+                UpdateUI();
+            }
         }
 
         private void Navigation(NavigationDirection direction)

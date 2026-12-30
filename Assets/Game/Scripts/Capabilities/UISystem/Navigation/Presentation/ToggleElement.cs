@@ -44,11 +44,12 @@ namespace CatGame.Capabilities.UISystem
             audioService = ServiceLocator.Get<IAudioService>();
         }
 
+        /// <summary>
+        /// Muda o estado sem disparar o OnValueChanged, que é só para mudanças feitas pelo jogador.
+        /// </summary>
         public void SetActivate(bool active)
         {
             isOn = active;
-            OnValueChanged?.Invoke(this, new ValueChangedEvent(isOn));
-            
             UpdateUI();
         }
 

@@ -22,6 +22,7 @@ namespace CatGame.Capabilities.UISystem
         }
 
         public int Value => selectedValue;
+        public int Count => valueList != null ? valueList.Count : 0;
         public event EventHandler<ValueChangedEvent> OnValueChanged;
 
         [Header("Dropdown Settings")]
@@ -39,6 +40,7 @@ namespace CatGame.Capabilities.UISystem
 
 
         private bool isHolding;
+
         protected override void Awake()
         {
             base.Awake();

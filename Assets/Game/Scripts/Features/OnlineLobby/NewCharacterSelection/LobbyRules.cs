@@ -151,16 +151,16 @@ namespace CatGame.Features.CharacterSelection
         #region AI
 
         /// <summary>
-        /// Coloca uma IA em cada vaga livre, mantendo os índices das vagas.
+        /// Coloca IAs nas vagas livres até a quantidade pedida, mantendo os índices das vagas.
         /// Usa primeiro os personagens que ninguém escolheu (na ordem do catálogo). Só entram personagens com AIPrefab.
         /// Retorna quantas IAs foram adicionadas.
         /// </summary>
-        public static int FillWithAI(List<LobbySlot> slots, CharacterCatalog catalog, ulong serverClientId)
+        public static int FillWithAI(List<LobbySlot> slots, CharacterCatalog catalog, ulong serverClientId, int amount)
         {
             int added = 0;
             var entries = catalog.Entries;
 
-            for (int slot = 0; slot < slots.Count; slot++)
+            for (int slot = 0; slot < slots.Count && added < amount; slot++)
             {
                 if (slots[slot].Occupied) continue;
 

@@ -8,6 +8,7 @@ using CatGame.Services.Localization;
 using CatGame.Services.UISystem;
 using CatGame.Services.Achievements;
 using CatGame.Services.Steam;
+using CatGame.Services.Match;
 using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
 using CatGame.Core.Enums; // Usado fora do UnityEditor.
@@ -61,6 +62,7 @@ namespace CatGame.App
             ServiceLocator.Register<IPlayerRegistry>(new PlayerRegistry());
             ServiceLocator.Register<ISaveSettingsService>(new SaveSettingsService());
             ServiceLocator.Register<ILocalizationService>(new LocalizationService());
+            ServiceLocator.Register<IMatchSettingsService>(new MatchSettingsService());
 
             // A Steam precisa iniciar antes das conquistas, que são sincronizadas com ela ao criar o serviço.
             steamService.Initialize();

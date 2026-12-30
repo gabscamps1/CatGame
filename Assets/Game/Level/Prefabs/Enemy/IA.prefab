@@ -1253,6 +1253,15 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   fruitCatalog: {fileID: 11400000, guid: e797e01806f75c04d8824cb5c778dc68, type: 2}
   profile: {fileID: 11400000, guid: 211b343c31719ae4fa0b08365a96e354, type: 2}
+  difficultyProfiles:
+  - difficulty: 0
+    profile: {fileID: 11400000, guid: c0b0bb52f02a4458874b1fae33e2ff5c, type: 2}
+  - difficulty: 1
+    profile: {fileID: 11400000, guid: 211b343c31719ae4fa0b08365a96e354, type: 2}
+  - difficulty: 2
+    profile: {fileID: 11400000, guid: 941d3dfd45734816b13b0fe03260ffae, type: 2}
+  - difficulty: 3
+    profile: {fileID: 11400000, guid: 074432f9d9484ebe86755d5dea959d8c, type: 2}
 --- !u!114 &1701328583533344647
 MonoBehaviour:
   m_ObjectHideFlags: 0

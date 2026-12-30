@@ -1,6 +1,8 @@
 using Unity.Netcode;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using CatGame.Core;
 using CatGame.Core.Data;
 using CatGame.Core.Interfaces;
 using CatGame.Capabilities.Health;
@@ -24,11 +26,20 @@ namespace CatGame.Features.AI
             Moving    // Andando até a posição escolhida.
         }
 
+        [Serializable]
+        private struct DifficultyProfile
+        {
+            public AIDIfficulty difficulty;
+            public AIProfile profile;
+        }
+
         [Header("References")]
         [SerializeField] private FruitCatalog fruitCatalog;
 
         [Header("Settings")]
+        [Tooltip("Usado quando a dificuldade da partida não tem um perfil na lista.")]
         [SerializeField] private AIProfile profile;
+        [SerializeField] private DifficultyProfile[] difficultyProfiles;
 
         private IPlayerActor actor;
         private CharacterMovement characterMovement;
@@ -53,6 +64,28 @@ namespace CatGame.Features.AI
             characterMovement = GetComponent<CharacterMovement>();
             healthController = GetComponent<HealthController>();
             hand = GetComponent<PlayerFruitHand>();
+
+            SelectProfileByDifficulty();
+        }
+
+        /// <summary>
+        /// Escolhe o perfil da dificuldade definida nas configurações da partida.
+        /// </summary>
+        private void SelectProfileByDifficulty()
+        {
+            if (difficultyProfiles == null)
+                return;
+
+            AIDIfficulty difficulty = ServiceLocator.Get<IMatchSettingsService>().Current.BotDifficulty;
+
+            foreach (DifficultyProfile entry in difficultyProfiles)
+            {
+                if (entry.difficulty != difficulty || entry.profile == null)
+                    continue;
+
+                profile = entry.profile;
+                return;
+            }
         }
 
         #region Unity Network
