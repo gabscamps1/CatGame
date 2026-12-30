@@ -173,6 +173,8 @@ namespace CatGame.Services.UISystem
             // Recoloca o que estava acima.
             while (temp.Count > 0)
                 panelStack.Push(temp.Pop());
+
+            OnCurrentUIChanged?.Invoke(CurrentPanelType);
         }
 
         /// <summary> Retorna se um painel específico está visível. </summary>

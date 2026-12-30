@@ -24,6 +24,7 @@ namespace CatGame.Features.CharacterSelection
             lobbyView.CyclePressed += LobbyView_CyclePressed;
             lobbyView.OnCloseLobbyPressed += LobbyView_OnTriedHideMenu;
 
+            lobbyView.SetSettingsPromptVisible(lobbyModel.IsHost);
             LobbyModel_Changed();
         }
 

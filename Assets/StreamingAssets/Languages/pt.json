@@ -479,6 +479,46 @@
     {
       "key": "OPTIONS_WINDOW_MODE_WINDOW",
       "value": "Em janela"
+    },
+    {
+      "key": "INPUT_MATCH_SETTINGS",
+      "value": "Configurações"
+    },
+    {
+      "key": "MATCH_DIFFICULTY",
+      "value": "Dificuldade dos bots"
+    },
+    {
+      "key": "MATCH_NUMBER_OF_BOTS",
+      "value": "Número de bots"
+    },
+    {
+      "key": "MATCH_GAME_OVER_WITH_BOTS",
+      "value": "Acabar se só restarem bots"
+    },
+    {
+      "key": "MATCH_HAS_EVENTS",
+      "value": "Eventos"
+    },
+    {
+      "key": "MATCH_HAS_ITENS",
+      "value": "Itens"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_EASY",
+      "value": "Fácil"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_MEDIUM",
+      "value": "Médio"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_HARD",
+      "value": "Difícil"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_VERY_HARD",
+      "value": "Muito difícil"
     }
   ],
   "dialogues": []

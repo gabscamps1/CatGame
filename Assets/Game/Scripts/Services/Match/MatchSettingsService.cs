@@ -34,9 +34,9 @@ namespace CatGame.Services.Match
         {
             MatchSettingsData settings = new()
             { 
-                BotDifficulty = AIDIfficulty.VeryHard,
-                NumberOfBots = 1,
-                GameOverWithBots = false, // A partida acaba se sobrar somente bots.
+                BotDifficulty = AIDIfficulty.Medium,
+                NumberOfBots = 0,
+                GameOverWithBots = true, // A partida acaba se sobrar somente bots.
                 HasEvents = true,
                 HasItens = true
             };

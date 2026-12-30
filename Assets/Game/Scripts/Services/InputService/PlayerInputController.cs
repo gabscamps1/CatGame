@@ -39,6 +39,7 @@ namespace CatGame.Services.Input
         public InputAction SkipCutscene => skipCutsceneAction;
         public InputAction Cancel => cancelAction;
         public InputAction SwapDevice => swapDeviceAction;
+        public InputAction OpenSettings => openSettingsAction;
         public event Action<int> OnTabNavigation;
         public event Action OnSubmitted;
         public event Action OnCancelled;
@@ -49,6 +50,7 @@ namespace CatGame.Services.Input
         private readonly InputAction tabNavigationAction;      
         private readonly InputAction skipCutsceneAction;      
         private readonly InputAction swapDeviceAction;
+        private readonly InputAction openSettingsAction;
 
      
         private readonly InputUser inputUser;
@@ -74,6 +76,7 @@ namespace CatGame.Services.Input
             tabNavigationAction = inputActionsAsset.FindActionMap(UI_MAP).FindAction("TabNavigation");
             skipCutsceneAction = inputActionsAsset.FindActionMap(UI_MAP).FindAction("SkipCutscene");
             swapDeviceAction = inputActionsAsset.FindActionMap(UI_MAP).FindAction("SwapDevice");
+            openSettingsAction = inputActionsAsset.FindActionMap(UI_MAP).FindAction("OpenSettings");
 
             submitAction.started += SubmitAction_Started;
             cancelAction.started += CancelAction_Started;

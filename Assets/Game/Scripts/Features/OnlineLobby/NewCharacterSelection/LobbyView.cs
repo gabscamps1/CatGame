@@ -15,6 +15,9 @@ namespace CatGame.Features.CharacterSelection
         [SerializeField] private MenuController menuController;
         [SerializeField] private TextMeshProUGUI socketTMP;
 
+        [Header("Match Settings")]
+        [SerializeField] private GameObject settingsPrompt;
+
         public int SlotCount => slotViews.Length;
 
         public event Action<int, int> CyclePressed;
@@ -71,8 +74,19 @@ namespace CatGame.Features.CharacterSelection
 
         public LobbySlotView GetSlotView(int index) => slotViews[index];
 
+        /// <summary>
+        /// Mostra ou esconde a dica do botão que abre as configurações da partida.
+        /// </summary>
+        public void SetSettingsPromptVisible(bool visible)
+        {
+            settingsPrompt.SetActive(visible);
+        }
+
         public void CloseMenu()
         {
+            // Fecha antes de voltar, para a navegação do lobby estar no topo quando o menu trocar.
+            ServiceLocator.Get<IUIService>().Close(PanelType.MatchSettingsPopup);
+
             menuController.ReturnMenu(true);
         }
 

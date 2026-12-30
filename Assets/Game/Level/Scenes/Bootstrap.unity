@@ -583,6 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3cf2e37710abfe42921c092d063b2dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConnectionManager
+  interpolationBufferTicks: 1
 --- !u!1 &1085174861
 GameObject:
   m_ObjectHideFlags: 0

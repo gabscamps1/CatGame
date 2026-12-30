@@ -479,6 +479,46 @@
     {
       "key": "OPTIONS_WINDOW_MODE_WINDOW",
       "value": "Windowed"
+    },
+    {
+      "key": "INPUT_MATCH_SETTINGS",
+      "value": "Settings"
+    },
+    {
+      "key": "MATCH_DIFFICULTY",
+      "value": "Bot difficulty"
+    },
+    {
+      "key": "MATCH_NUMBER_OF_BOTS",
+      "value": "Number of bots"
+    },
+    {
+      "key": "MATCH_GAME_OVER_WITH_BOTS",
+      "value": "End when only bots remain"
+    },
+    {
+      "key": "MATCH_HAS_EVENTS",
+      "value": "Events"
+    },
+    {
+      "key": "MATCH_HAS_ITENS",
+      "value": "Items"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_EASY",
+      "value": "Easy"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_MEDIUM",
+      "value": "Medium"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_HARD",
+      "value": "Hard"
+    },
+    {
+      "key": "MATCH_DIFFICULTY_VERY_HARD",
+      "value": "Very hard"
     }
   ],
   "dialogues": []

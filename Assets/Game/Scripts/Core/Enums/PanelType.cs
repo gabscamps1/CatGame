@@ -22,5 +22,6 @@ namespace CatGame.Core.Enums
         QuitLobbyPopup = 6,
         SessionMessagePopup = 7,
         LeaveMatchPopup = 9,
+        MatchSettingsPopup = 10,
     }
 }

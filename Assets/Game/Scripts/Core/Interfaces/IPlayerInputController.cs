@@ -17,6 +17,7 @@ namespace CatGame.Core.Interfaces
         public InputAction SkipCutscene { get; }
         public InputAction Cancel { get; }
         public InputAction SwapDevice { get; }
+        public InputAction OpenSettings { get; }
         public event Action<int> OnTabNavigation;
         public event Action OnSubmitted;
         public event Action OnCancelled;

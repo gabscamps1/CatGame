@@ -15,7 +15,7 @@ namespace CatGame.Capabilities.UISystem
 
         public bool TryNextTab(out int previousTab)
         {
-            if (tabCount == 0)
+            if (tabCount <= 1)
             {
                 previousTab = default;
                 return false;
@@ -27,7 +27,7 @@ namespace CatGame.Capabilities.UISystem
 
         public bool TryPreviousTab(out int previousTab)
         {
-            if (tabCount == 0)
+            if (tabCount <= 1)
             {
                 previousTab = default;
                 return false;

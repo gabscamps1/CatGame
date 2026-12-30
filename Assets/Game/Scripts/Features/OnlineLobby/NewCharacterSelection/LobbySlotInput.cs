@@ -26,6 +26,7 @@ namespace CatGame.Features.CharacterSelection
 
         public event Action CancelHeld; // Segurou cancelar sem estar pronto.
         public event Action SwapHeld; // Segurou trocar dispositivo sem estar pronto.
+        public event Action SettingsPressed; // Apertou abrir configurações sem estar pronto.
 
         private struct HoldState
         {
@@ -53,6 +54,7 @@ namespace CatGame.Features.CharacterSelection
             playerInput.Cancel.canceled += CancelAction_Canceled;
             playerInput.SwapDevice.started += SwapAction_Started;
             playerInput.SwapDevice.canceled += SwapAction_Canceled;
+            playerInput.OpenSettings.started += OpenSettingsAction_Started;
         }
 
         public void Unbind()
@@ -66,6 +68,7 @@ namespace CatGame.Features.CharacterSelection
                 playerInput.Cancel.canceled -= CancelAction_Canceled;
                 playerInput.SwapDevice.started -= SwapAction_Started;
                 playerInput.SwapDevice.canceled -= SwapAction_Canceled;
+                playerInput.OpenSettings.started -= OpenSettingsAction_Started;
             }
 
             playerInput = null;
@@ -185,6 +188,16 @@ namespace CatGame.Features.CharacterSelection
         private void SwapAction_Canceled(InputAction.CallbackContext ctx)
         {
             swapHold = default;
+        }
+
+        /// <summary>
+        /// Pede para abrir as configurações da partida.
+        /// </summary>
+        private void OpenSettingsAction_Started(InputAction.CallbackContext ctx)
+        {
+            if (view == null || !inputEnabled || IsReady()) return;
+
+            SettingsPressed?.Invoke();
         }
 
         private bool IsReady()

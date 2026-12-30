@@ -70,7 +70,7 @@ namespace CatGame.App
                 achievementDatabase,
                 new SteamAchievementPlatform(steamService.IsInitialized),
                 new AchievementStorage()));
-         
+
             // Prepara o LeanTween uma única vez para não travar durante o primeiro uso.
             LeanTween.init(maxSimultaneousTweens);
 

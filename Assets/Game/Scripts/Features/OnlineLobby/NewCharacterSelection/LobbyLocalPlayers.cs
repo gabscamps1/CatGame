@@ -342,6 +342,10 @@ namespace CatGame.Features.CharacterSelection
             slotInput.CancelHeld += () => OnCancelHeld(player);
             slotInput.SwapHeld += () => OnSwapHeld(player);
 
+            // Só o jogador principal do host abre as configurações da partida.
+            if (player.LocalId == LobbyLocalPlayerRules.MAIN_LOCAL_ID && lobby.IsHost)
+                slotInput.SettingsPressed += () => uiService.Push(PanelType.MatchSettingsPopup);
+
             if (isLocked)
                 slotInput.DisableInputsToThisSlot();
 
@@ -385,6 +389,12 @@ namespace CatGame.Features.CharacterSelection
         {
             if (device is Mouse)
                 return; // O mouse acompanha o teclado.
+
+            // Sem o dispositivo, o jogador principal não conseguiria fechar a popup, e o lobby ficaria travado.
+            bool isMainPlayerPopupOpen = uiService.CurrentPanelType is PanelType.MatchSettingsPopup or PanelType.QuitLobbyPopup;
+
+            if (localIndex == LobbyLocalPlayerRules.MAIN_LOCAL_ID && isMainPlayerPopupOpen)
+                uiService.Pop();
 
             if (!players.TryGetValue((byte)localIndex, out LocalPlayer player))
                 return;
@@ -455,7 +465,9 @@ namespace CatGame.Features.CharacterSelection
                 }
             }
 
-            bool shouldLock = isRejectionPopupOpen || uiService.IsVisible(PanelType.QuitLobbyPopup);
+            bool shouldLock = isRejectionPopupOpen
+                || uiService.IsVisible(PanelType.QuitLobbyPopup)
+                || uiService.IsVisible(PanelType.MatchSettingsPopup);
 
             if (shouldLock)
             {

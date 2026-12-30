@@ -479,6 +479,46 @@
     {
       "key": "OPTIONS_WINDOW_MODE_WINDOW",
       "value": ""
+    },
+    {
+      "key": "INPUT_MATCH_SETTINGS",
+      "value": ""
+    },
+    {
+      "key": "MATCH_DIFFICULTY",
+      "value": ""
+    },
+    {
+      "key": "MATCH_NUMBER_OF_BOTS",
+      "value": ""
+    },
+    {
+      "key": "MATCH_GAME_OVER_WITH_BOTS",
+      "value": ""
+    },
+    {
+      "key": "MATCH_HAS_EVENTS",
+      "value": ""
+    },
+    {
+      "key": "MATCH_HAS_ITENS",
+      "value": ""
+    },
+    {
+      "key": "MATCH_DIFFICULTY_EASY",
+      "value": ""
+    },
+    {
+      "key": "MATCH_DIFFICULTY_MEDIUM",
+      "value": ""
+    },
+    {
+      "key": "MATCH_DIFFICULTY_HARD",
+      "value": ""
+    },
+    {
+      "key": "MATCH_DIFFICULTY_VERY_HARD",
+      "value": ""
     }
   ],
   "dialogues": []
