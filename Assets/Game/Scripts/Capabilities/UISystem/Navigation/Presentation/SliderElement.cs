@@ -189,7 +189,7 @@ namespace CatGame.Capabilities.UISystem
 
         private void UpdateUI()
         {
-            valueText.text = $"<{value}>";
+            valueText.text = $"< {value} >";
         }
     }
 }
