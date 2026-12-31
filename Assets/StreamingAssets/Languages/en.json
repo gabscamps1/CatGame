@@ -450,7 +450,7 @@
     },
     {
       "key": "MATCH_LEAVE_CLIENT",
-      "value": "Return to the lobby?"
+      "value": "Return to the main menu?"
     },
     {
       "key": "EVENT_DARKNESS",
@@ -519,6 +519,10 @@
     {
       "key": "MATCH_DIFFICULTY_VERY_HARD",
       "value": "Very hard"
+    },
+    {
+      "key": "LOBBY_PORT",
+      "value": "Port:"
     }
   ],
   "dialogues": []

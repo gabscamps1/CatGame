@@ -519,6 +519,10 @@
     {
       "key": "MATCH_DIFFICULTY_VERY_HARD",
       "value": ""
+    },
+    {
+      "key": "LOBBY_PORT",
+      "value": ""
     }
   ],
   "dialogues": []
