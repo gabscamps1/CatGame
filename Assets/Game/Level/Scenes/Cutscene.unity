@@ -916,6 +916,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIWaveStripesDriver
   autoAspect: 1
   useUnscaledTime: 1
+  updateInEditMode: 0
+  previewActive: 0
+  previewBackupA: {r: 0, g: 0, b: 0, a: 0}
+  previewBackupB: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &2031614704
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,7 +931,7 @@ GameObject:
   - component: {fileID: 2031614705}
   - component: {fileID: 2031614708}
   - component: {fileID: 2031614707}
-  - component: {fileID: 2031614706}
+  - component: {fileID: 2031614709}
   m_Layer: 0
   m_Name: SkipVideo_TMP
   m_TagString: Untagged
@@ -954,20 +958,6 @@ RectTransform:
   m_AnchoredPosition: {x: -382, y: 64}
   m_SizeDelta: {x: 668.59033, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2031614706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2031614704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd74065490490dc4e80c5bb5fea4fee3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.Localization.LocalizedText
-  id: INTRO_SKIP
-  text: {fileID: 2031614707}
 --- !u!114 &2031614707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -988,7 +978,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Pressione [] para pular '
+  m_text: Pressione <sprite name="KeySpace"> para pular.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e35847b88f821db4c8a4388019bb0b80, type: 2}
   m_sharedMaterial: {fileID: -7103499035769038923, guid: e35847b88f821db4c8a4388019bb0b80, type: 2}
@@ -1007,7 +997,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
+  m_spriteAsset: {fileID: 11400000, guid: c297f69c0399e2242ac2d8a9a3f9756f, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -1068,6 +1058,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2031614704}
   m_CullTransparentMesh: 1
+--- !u!114 &2031614709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031614704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93057760b66271143a37c5a65125d21a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Features.InputManagement.LocalizedInputText
+  id: INTRO_SKIP
+  text: {fileID: 2031614707}
+  actionReference: {fileID: 470837127098577805, guid: 496f900626af9304cbefc70101c490aa, type: 3}
+  iconOffset: -0.15
 --- !u!4 &167806146179571307
 Transform:
   m_ObjectHideFlags: 0

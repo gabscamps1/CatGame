@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +11,9 @@ namespace CatGame.Features.CharacterSelection
 {
     public class LobbySlotView : MonoBehaviour
     {
+        // A vaga livre aceita qualquer dispositivo, por isso mostra o teclado e o controle juntos.
+        private const string JOIN_ICONS = "<sprite name=\"ButtonA\">";
+
         [SerializeField] private CharacterCatalog catalog;
         [SerializeField] private GameObject activeRoot, emptyRoot;
         [SerializeField] private Image portrait, playerBotImage, emptyImage;
@@ -118,7 +121,7 @@ namespace CatGame.Features.CharacterSelection
             statusText.gameObject.SetActive(hasStatus);
 
             if (hasStatus)
-                statusText.text = localizationService.GetTextByID(textID);
+                statusText.text = localizationService.GetTextByID(textID).Replace(Features.InputManagement.LocalizedInputText.KEY_MARKER, JOIN_ICONS);
         }
 
         private void LocalizationService_OnLocalizationChanged()

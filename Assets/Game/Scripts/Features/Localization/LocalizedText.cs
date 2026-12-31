@@ -18,17 +18,17 @@ namespace CatGame.Features.Localization
                 return;
 
             localizationService = ServiceLocator.Get<ILocalizationService>();
-            localizationService.OnLocalizationChanged += LocalizationManager_OnLocalizationChanged;
-            LocalizationManager_OnLocalizationChanged();
+            localizationService.OnLocalizationChanged += LocalizationService_OnLocalizationChanged;
+            LocalizationService_OnLocalizationChanged();
         }
 
         private void OnDestroy()
         {
             if (localizationService != null)
-                localizationService.OnLocalizationChanged -= LocalizationManager_OnLocalizationChanged;
+                localizationService.OnLocalizationChanged -= LocalizationService_OnLocalizationChanged;
         }
 
-        private void LocalizationManager_OnLocalizationChanged()
+        private void LocalizationService_OnLocalizationChanged()
         {
             text.text = localizationService.GetTextByID(id);
         }

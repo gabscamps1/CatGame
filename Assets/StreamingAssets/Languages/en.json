@@ -202,7 +202,7 @@
     },
     {
       "key": "POPUP_TEXT_ERROR",
-      "value": "Do you wish to quit de match?"
+      "value": "Do you wish to leave the match?"
     },
     {
       "key": "POPUP_TEXT_LEAVE_MATCH",
@@ -210,7 +210,7 @@
     },
     {
       "key": "POPUP_TEXT_MAIN_MENU",
-      "value": "Conecting..."
+      "value": "Connecting..."
     },
     {
       "key": "POPUP_TEXT_WAITING",
@@ -230,11 +230,11 @@
     },
     {
       "key": "SERVER_MSG_ELIMINATED",
-      "value": "playerNam was eliminated!"
+      "value": "playerName was eliminated!"
     },
     {
       "key": "SERVER_MSG_TIMES_UP",
-      "value": "Time is running up!"
+      "value": "Time is running out!"
     },
     {
       "key": "SERVER_MSG_TOO_LONG",
@@ -354,7 +354,7 @@
     },
     {
       "key": "INTRO_SKIP",
-      "value": "Press any button to skip."
+      "value": "Press {KeyName} to skip."
     },
     {
       "key": "SERVER_MSG_START_3",
@@ -410,7 +410,7 @@
     },
     {
       "key": "POPUP_TEXT_IP_ERROR",
-      "value": "The IP Adress was not found."
+      "value": "The IP address was not found."
     },
     {
       "key": "POPUP_TEXT_PORT_ERROR",
@@ -426,7 +426,7 @@
     },
     {
       "key": "LOBBY_JOIN_HINT",
-      "value": "Press A or Enter to join"
+      "value": "Press {KeyName} to join"
     },
     {
       "key": "LOBBY_JOINING",
@@ -434,7 +434,7 @@
     },
     {
       "key": "LOBBY_WAITING_DEVICE",
-      "value": "Press A or Enter on a device"
+      "value": "Press <sprite name=\"KeySpace\"> or <sprite name=\"ButtonA\"> on a device"
     },
     {
       "key": "LOBBY_QUIT_HOST",
