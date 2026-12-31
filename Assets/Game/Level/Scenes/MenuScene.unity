@@ -12223,6 +12223,8 @@ MonoBehaviour:
   onFocusSound: {fileID: 11400000, guid: d9929854b655dce4ebf4f649c381c616, type: 2}
   text: 
   characterLimit: 5
+  contentType: 1
+  allowedCharacters: 
   textComponent: {fileID: 2009759631}
   caret: {fileID: 990276553}
   selectionHighlight: {fileID: 643652880}
@@ -13599,6 +13601,8 @@ MonoBehaviour:
   onFocusSound: {fileID: 11400000, guid: d9929854b655dce4ebf4f649c381c616, type: 2}
   text: 
   characterLimit: 15
+  contentType: 4
+  allowedCharacters: 0123456789.
   textComponent: {fileID: 1232350516}
   caret: {fileID: 2122922576}
   selectionHighlight: {fileID: 1505924948}
