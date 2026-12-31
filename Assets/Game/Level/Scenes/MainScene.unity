@@ -1347,6 +1347,7 @@ GameObject:
   - component: {fileID: 214911444}
   - component: {fileID: 214911443}
   - component: {fileID: 214911447}
+  - component: {fileID: 492857835}
   m_Layer: 5
   m_Name: MainUI_Canvas
   m_TagString: Untagged
@@ -1354,6 +1355,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &492857835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214911442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ede6384db3b40ed81ea63701eef649d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatGame.Capabilities.UISystem.PanelActivator
+  objectsToActivate:
+  - {fileID: 5565271181952268228}
+  - {fileID: 1283746501}
 --- !u!114 &214911443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13477,6 +13493,11 @@ MonoBehaviour:
   hostTextID: MATCH_END_HOST
   clientTextID: MATCH_END_CLIENT
   matchDespawner: {fileID: 1618033988749894848}
+--- !u!1 &1283746501 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5324257215727563838, guid: 25bbf4ec392740f6b610f845fc35261e, type: 3}
+  m_PrefabInstance: {fileID: 5489325508656975107}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5489325508656975107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13571,7 +13592,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5324257215727563838, guid: 25bbf4ec392740f6b610f845fc35261e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6552633273710327978, guid: 25bbf4ec392740f6b610f845fc35261e, type: 3}
       propertyPath: m_IsActive
@@ -13598,7 +13619,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1001 &6758917410725073396
 PrefabInstance:
   m_ObjectHideFlags: 0

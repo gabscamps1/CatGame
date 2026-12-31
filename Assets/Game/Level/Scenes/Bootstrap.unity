@@ -988,7 +988,7 @@ MonoBehaviour:
     gameState: 5
   - sceneID: 3
     sceneSettings:
-    - scene: MenuSceneTeste
+    - scene: MenuScene
       isToReloadScene: 0
     gameState: 1
   - sceneID: 4
