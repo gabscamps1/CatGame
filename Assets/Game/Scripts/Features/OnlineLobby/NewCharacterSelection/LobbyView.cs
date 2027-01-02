@@ -1,7 +1,7 @@
-﻿using CatGame.Capabilities.UISystem;
+using CatGame.Capabilities.UISystem;
 using CatGame.Core;
-using CatGame.Core.Interfaces;
 using CatGame.Core.Enums;
+using CatGame.Core.Interfaces;
 using System;
 using TMPro;
 using UnityEngine;
@@ -14,9 +14,13 @@ namespace CatGame.Features.CharacterSelection
         [SerializeField] private ButtonElement startButton;
         [SerializeField] private MenuController menuController;
         [SerializeField] private TextMeshProUGUI socketTMP;
+        private string port;
 
         [Header("Match Settings")]
         [SerializeField] private GameObject settingsPrompt;
+
+        [Header("Localization")]
+        [SerializeField] private string portID;
 
         public int SlotCount => slotViews.Length;
 
@@ -26,6 +30,8 @@ namespace CatGame.Features.CharacterSelection
         public event Action StartPressed;
 
         public event Action OnCloseLobbyPressed;
+
+        private ILocalizationService localizationService;
 
         private void Awake()
         {
@@ -39,6 +45,25 @@ namespace CatGame.Features.CharacterSelection
 
             startButton.OnSubmittedEvent += (_,_) => StartPressed?.Invoke();
         }
+
+        private void Start()
+        {
+            localizationService = ServiceLocator.Get<ILocalizationService>();
+            localizationService.OnLocalizationChanged += LocalizationService_OnLocalizationChanged;
+            LocalizationService_OnLocalizationChanged();
+        }
+
+        private void OnDestroy()
+        {
+            localizationService.OnLocalizationChanged -= LocalizationService_OnLocalizationChanged;
+        }
+
+        #region Events
+
+        private void LocalizationService_OnLocalizationChanged() => RefreshText();
+
+        #endregion
+
 
         public override bool CanHide()
         {
@@ -92,7 +117,14 @@ namespace CatGame.Features.CharacterSelection
 
         public void ShotSocket(string socket)
         {
-            socketTMP.text = socket;
+            port = socket;
+            RefreshText();
+        }
+
+        private void RefreshText()
+        {
+            if (localizationService == null) return;
+            socketTMP.text = $"{localizationService.GetTextByID(portID)} {port}";
         }
     }
 }

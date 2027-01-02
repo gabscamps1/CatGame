@@ -43,9 +43,21 @@ namespace CatGame.Capabilities.UISystem
             }
         }
 
+        public enum ContentType
+        {
+            Standard,
+            IntegerNumber,
+            DecimalNumber,
+            Alphanumeric,
+            Custom
+        }
+
         [Header("Input Settings")]
         [SerializeField] private string text = "";
         [SerializeField] private int characterLimit = 0;
+        [SerializeField] private ContentType contentType = ContentType.Standard;
+        [Tooltip("Caracteres aceitos quando o Content Type é Custom.")]
+        [SerializeField] private string allowedCharacters = "";
 
         [Header("Input UI")]
         [SerializeField] private TMP_Text textComponent;
@@ -337,6 +349,13 @@ namespace CatGame.Capabilities.UISystem
         private void InsertText(string value)
         {
             if (string.IsNullOrEmpty(value))
+                return;
+
+            // Filtra antes de apagar a seleção, para um caractere recusado não apagar o texto selecionado.
+            string textWithoutSelection = text.Remove(SelectionStart, SelectionEnd - SelectionStart);
+            value = FilterContent(value, textWithoutSelection);
+
+            if (value.Length == 0)
                 return;
 
             bool hadSelection = HasSelection;
@@ -901,6 +920,7 @@ namespace CatGame.Capabilities.UISystem
         private void ApplyExternalText(string value)
         {
             value ??= string.Empty;
+            value = FilterContent(value, string.Empty);
 
             if (characterLimit > 0 && value.Length > characterLimit)
                 value = value.Substring(0, characterLimit);
@@ -909,6 +929,60 @@ namespace CatGame.Capabilities.UISystem
 
             caretPosition = Mathf.Clamp(caretPosition, 0, text.Length);
             caretSelectPosition = caretPosition;
+        }
+
+        #endregion
+
+        #region Content Filter
+
+        /// <summary>
+        /// Retorna só os caracteres de value que o Content Type aceita.
+        /// O currentText é o texto que vai continuar no campo, usado para o DecimalNumber aceitar um único ponto.
+        /// </summary>
+        private string FilterContent(string value, string currentText)
+        {
+            if (contentType == ContentType.Standard || string.IsNullOrEmpty(value))
+                return value;
+
+            bool hasDecimalPoint = currentText.Contains('.');
+            StringBuilder builder = new(value.Length);
+
+            foreach (char character in value)
+            {
+                if (contentType == ContentType.DecimalNumber && character == '.')
+                {
+                    if (hasDecimalPoint)
+                        continue;
+
+                    hasDecimalPoint = true;
+                    builder.Append(character);
+                    continue;
+                }
+
+                if (IsCharacterAllowed(character))
+                    builder.Append(character);
+            }
+
+            return builder.ToString();
+        }
+
+        /// <summary>
+        /// Diz se o caractere é aceito pelo Content Type.
+        /// Usa só dígitos e letras ASCII, porque char.IsDigit e char.IsLetter aceitam caracteres de outras escritas.
+        /// </summary>
+        private bool IsCharacterAllowed(char character)
+        {
+            bool isDigit = character >= '0' && character <= '9';
+            bool isLetter = (character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z');
+
+            return contentType switch
+            {
+                ContentType.IntegerNumber => isDigit,
+                ContentType.DecimalNumber => isDigit,
+                ContentType.Alphanumeric => isDigit || isLetter,
+                ContentType.Custom => !string.IsNullOrEmpty(allowedCharacters) && allowedCharacters.IndexOf(character) >= 0,
+                _ => true
+            };
         }
 
         #endregion
